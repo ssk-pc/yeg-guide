@@ -61,6 +61,7 @@ const today = (()=>{ const p=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tok
 const isPast = s => s && s.split("-").length===3 ? pd(s) < today : (s ? new Date(pd(s).getFullYear(), pd(s).getMonth()+1, 0) < today : false);
 
 const SYN = {
+  "履歴":["変更履歴","復元"],"戻した":["復元","変更履歴"],"戻す":["復元","変更履歴"],"復元":["変更履歴"],"バージョン":["変更履歴","版"],"招待":["共有","権限"],"権限":["共有","閲覧者","編集者"],"アカウント":["Googleアカウント","ログイン"],"ログイン":["アカウント","アクセス権"],"指摘":["コメント","赤字"],"コメント":["指摘"],"マニュアル":["説明書","使い方"],"使い方":["Googleドライブ","マニュアル"],"編集できない":["権限","閲覧者"],
   "やめ":["脱退","退会"],"辞め":["脱退","退会"],"退会":["脱退"],"年会費":["会費"],"お金":["会費","補助","円"],"払":["納入","徴収"],"返金":["返還"],"滞納":["催告"],"未納":["催告"],
   "香典":["死亡","弔慰"],"葬":["死亡","訃報","葬儀対応"],"亡くな":["死亡","訃報"],"通夜":["葬儀対応","訃報"],"親":["1親等"],"父":["1親等"],"母":["1親等"],"妻":["配偶者"],"夫":["配偶者"],
   "祝":["慶事"],"入院":["療養"],"病気":["疾病","療養"],"けが":["療養"],"怪我":["療養"],"旅費":["交通費"],"新幹線":["交通費"],"ホテル":["宿泊費"],
@@ -456,7 +457,7 @@ function renderResults(raw){
   }
   if(/議事録|決まった|決定事項/.test(raw)&&MINUTES.length) h+=`<h2>議事録</h2><div class="mlist">${MINUTES.slice(0,3).map(x=>minuteCard(x,{max:3})).join("")}</div><p><button class="text-button" data-cat="gijiroku">議事録の一覧を見る</button></p>`;
   if(/計画書|事業計画/.test(raw)&&GUIDE) h+=`<h2>計画書の使い方</h2><div class="list"><button class="row" style="display:block;width:100%;text-align:left;padding:18px 22px" data-cat="keikaku"><div class="q" style="font-weight:650">つくる→上程する→会議のあと→事業のあと の手順を見る</div><div class="s" style="color:var(--muted)">どのシートのどのセルに入力するか、注意点と最終確認チェックつき</div></button></div>`;
-  if(/ドライブ|drive|フォルダ|アップ|格納|置き場|共有|リンク|URL|url|アクセス権|スター/.test(raw)&&regById.drive) h+=`<h2>Googleドライブの使い方</h2><div class="list"><button class="row" style="display:block;width:100%;text-align:left;padding:18px 22px" data-cat="drive"><div class="q" style="font-weight:650">フォルダの地図・提出の仕方・名前の付け方を画面つきで見る</div><div class="s" style="color:var(--muted)">議案フォルダの作り方、URLの連絡、計画書のコピー、スマホでの開き方</div></button></div>`;
+  if(/ドライブ|drive|フォルダ|アップ|格納|置き場|共有|リンク|URL|url|アクセス権|スター|権限|招待|履歴|復元|元に戻|アカウント|ログイン|使い方|マニュアル|編集できない/.test(raw)&&regById.drive) h+=`<h2>Googleドライブの使い方</h2><div class="list"><button class="row" style="display:block;width:100%;text-align:left;padding:18px 22px" data-cat="drive"><div class="q" style="font-weight:650">フォルダの地図・提出の仕方・名前の付け方を画面つきで見る</div><div class="s" style="color:var(--muted)">議案フォルダの作り方、URLの連絡、指摘の直し方、共有と権限、変更履歴、スマホでの開き方。詳しいマニュアル(全9章)もここから</div></button></div>`;
   const nq=raw.replace(/継承/g,"承継");
   const coms=COMS.filter(c=>nq.includes(c+"委員会")||(nq.includes(c)&&c.length>=3)).slice(0,2);
   coms.forEach(c=>{ const pr=comProfile(c); if(pr.length) h+=`<h2>${esc(c)}委員会のまとめ</h2><div class="list"><div style="padding:16px 22px"><dl class="kv">${pr.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="refs">${refBtn("soshiki","O-2")}${refBtn("kpi2027","K-2")}${refBtn("shishin","S-2")}${refBtn("yosan","Y-3")}</div></div></div>`; });
@@ -481,14 +482,14 @@ const artExtras = a => `${a.img?`<figure class="shot"><a href="img/drive/${esc(a
 const dTable = t => `<div class="tbl"><table class="d-table"><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-label="${esc(t.head[i]||"")}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const dText = t => { const L=(t||"").split("\n").filter(Boolean); const st=L.filter(x=>/^\d+\.\s/.test(x)), other=L.filter(x=>!/^\d+\.\s/.test(x));
   return `${st.length?`<ol class="d-steps">${st.map(x=>`<li>${esc(x.replace(/^\d+\.\s*/,""))}</li>`).join("")}</ol>`:""}${other.map(x=>`<p class="d-p">${esc(x)}</p>`).join("")}`; };
-const DRIVE_SCENES=[["D-3","議案を出す"],["D-4","フォルダを作る"],["D-5","URLを連絡"],["D-6","計画書をコピー"],["D-2","フォルダの地図"],["D-8","名前の付け方"],["D-11","スマホで見る"],["D-12","困ったとき"]];
+const DRIVE_SCENES=[["D-3","議案を出す"],["D-4","フォルダを作る"],["D-5","URLを連絡"],["D-15","指摘を直す"],["D-6","計画書をコピー"],["D-2","フォルダの地図"],["D-8","名前の付け方"],["D-13","はじめて使う"],["D-14","共有と権限"],["D-16","変更履歴・元に戻す"],["D-11","スマホで見る"],["D-17","権限を付ける(運営幹事)"],["D-12","困ったとき"]];
 function renderDrive(){
   const r=regById.drive; const c=CATS.find(x=>x.id==="drive"); document.title=c.name+" - 豊橋YEG 会員ガイド";
   if(!r){ $main.innerHTML=`<h1 class="lead">${esc(c.name)}</h1><p class="empty">準備中です。</p>`; return; }
   const A=Object.fromEntries(r.articles.map(a=>[a.no,a]));
   const first=A["D-1"]; const three=(first&&first.text||"").split("\n").map(x=>x.replace(/^\d+\.\s*/,"")).filter(Boolean);
   const one=(window.SOURCES||[]).find(x=>x.docId==="drive");
-  const order=["D-3","D-4","D-5","D-6","D-2","D-7","D-8","D-9","D-10","D-11","D-12"].filter(n=>A[n]);
+  const order=["D-13","D-3","D-4","D-5","D-15","D-6","D-2","D-14","D-7","D-8","D-9","D-16","D-10","D-11","D-17","D-12"].filter(n=>A[n]);
   const fs=FAQS.filter(f=>f.cat==="drive");
   $main.innerHTML=`<h1 class="lead">Googleドライブの使い方</h1><p class="sub">令和9年度のフォルダと運営規定に合わせた手順です。画面はイメージで、赤い番号の順に押します。</p>
     <div class="k-actions"><a class="primary-button" href="${esc(FILES_ROOT)}" target="_blank" rel="noopener">${ICONS.ext}Googleドライブを開く</a>${one?`<a class="btn-line" href="https://docs.google.com/document/d/${esc(one.driveId)}/edit" target="_blank" rel="noopener">${ICONS.docs}1枚版の説明書を開く</a>`:""}<a class="btn-line" href="https://docs.google.com/document/d/15Ob-hnZvTINZNI9AMZsRZwtTx5ZXpR9xVFCWj9yJfvM/edit" target="_blank" rel="noopener">${ICONS.docs}マニュアル（全9章）</a><a class="btn-line" href="docs/drive-manual-r9.pdf" target="_blank" rel="noopener">${ICONS.docs}マニュアルPDF</a><button class="btn-line" data-reg="drive">${ICONS.docs}全文を読む</button></div>
