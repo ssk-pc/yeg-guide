@@ -19,6 +19,7 @@ const ICONS={
   vision: sv('<path d="M4 20h17M6 16v-4m6 4V8m6 8V4"/>'),
   docs: sv('<path d="M6 3h9l5 5v13H6Z"/><path d="M14 3v6h6M9 12h8m-8 4h8"/>'),
   files: sv('<path d="M3 7a3 3 0 0 1 3-3h4l2 3h6a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z"/>'),
+  drive: sv('<path d="M8.5 4h7l5.5 9.5-3.5 6H6.5L3 13.5Z"/><path d="m8.5 4 5.5 9.5M3 13.5h11m-7.5 6 5.5-9.5"/>'),
   help: sv('<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/>'),
   clock: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/>'),
   ext: sv('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'),
@@ -34,6 +35,7 @@ const CATS = [
   {id:"keikaku", name:"計画書", desc:"事業計画書の使い方：つくる→上程→会議後→事業後"},
   {id:"money", name:"お金", desc:"会費・入会金・交際費・予算・補助金"},
   {id:"meeting", name:"会議・上程", desc:"役員会・正副会長会議・議案の出し方"},
+  {id:"drive", name:"Googleドライブ", desc:"フォルダの場所・提出・名前の付け方を画面つきで"},
   {id:"committee", name:"委員会運営", desc:"開催・役割分担・会議室・様式"},
   {id:"member", name:"入会・組織", desc:"入会・退会・役員・総会・同好会"},
   {id:"shukko", name:"出向・大会", desc:"出向の条件と補助・大会の登録費"},
@@ -67,6 +69,7 @@ const SYN = {
   "締切":["期限","上程"],"締め切":["期限","上程"],"いつまで":["期限"],"提出":["上程"],"何時":["開会","集合"],"携帯":["携帯電話"],"食事":["飲食"],"部屋":["会議室"],
   "幹事":["運営幹事","懇親会"],"仕事":["役割"],"目標":["kgi","kpi"],"満足度":["価値実感度"],"商談":["ビジネス効果"],"引継":["引継ぎ"],"精算":["領収書"],
   "予算":["予算額","収支予算","予算"],"いくら":["予算額"],"補助金":["補助金"],"予定":["スケジュール"],"日程":["スケジュール"],"いつ":["スケジュール"],"次の":["スケジュール"],"スケジュール":["スケジュール"],"懇親会":["懇親会"],
+  "ドライブ":["googleドライブ","フォルダ"],"drive":["googleドライブ","フォルダ"],"フォルダ":["フォルダ","googleドライブ"],"アップ":["フォルダ","上程"],"格納":["フォルダ","上程"],"置く":["フォルダ"],"置き場":["フォルダ"],"url":["リンク","共有"],"リンク":["url","共有"],"アクセス":["アクセス権"],"開けない":["アクセス権"],"見られない":["アクセス権"],"スマホ":["スマホ","スター"],"消し":["削除"],"コピー":["コピーを作成"],"会議資料":["01_会議資料"],
   "計画書":["事業計画書","計画書"],"スプレッドシート":["事業計画書"],"セル":["計画書"],"入力":["入力","計画書"]
 };
 const STOP = /[はがをにでとのもかへやよねなどだ、。？?！!・「」（）()]/g;
@@ -183,7 +186,7 @@ function renderHome(){
   const nx=nextItems(SCHITEMS,3),topics=CATS.filter(c=>!["schedule","docs","files"].includes(c.id));
   $main.innerHTML=`<div class="home-top"><section class="agenda"><div class="section-head"><h2>${ICONS.schedule}直近の予定</h2><button class="text-button" data-cat="schedule">年間スケジュールを見る</button></div><div class="list agenda-list">${nx.map((it,i)=>schRow(it,{next:i===0})).join("")||'<div class="empty">予定の一覧をご確認ください。</div>'}</div></section>${deadlinePanel()}</div>
   ${MINUTES.length?`<section class="home-minutes"><div class="section-head"><h2>${ICONS.gijiroku}最新の議事録</h2><button class="text-button" data-cat="gijiroku">議事録の一覧を見る</button></div>${minuteCard(MINUTES[0],{max:3})}</section>`:""}
-  <section class="topics"><div class="section-head"><h2>分類から探す</h2><span class="section-caption">目的に合った項目を選んでください</span></div><div class="category-grid">${topics.map(c=>`<button class="category-card ${c.id}" data-cat="${c.id}"><div class="category-card-head"><span class="category-icon">${ICONS[c.id]}</span><span class="category-count">${c.id==="keikaku"?"手順・Q&A":c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new">NEW</span>':metaCount(c)+"件"}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></button>`).join("")}</div></section>
+  <section class="topics"><div class="section-head"><h2>分類から探す</h2><span class="section-caption">目的に合った項目を選んでください</span></div><div class="category-grid">${topics.map(c=>`<button class="category-card ${c.id}" data-cat="${c.id}"><div class="category-card-head"><span class="category-icon">${ICONS[c.id]}</span><span class="category-count">${c.id==="keikaku"?"手順・Q&A":c.id==="drive"?"画面つき":c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new">NEW</span>':metaCount(c)+"件"}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></button>`).join("")}</div></section>
   <section class="source-cards"><button class="source-card" data-cat="docs"><span class="source-icon">${ICONS.docs}</span><span><strong>規則・運営資料を読む</strong><small>全${REGS.length}件の資料を、見出しごとに確認</small></span></button><button class="source-card" data-cat="files"><span class="source-icon">${ICONS.files}</span><span><strong>元のファイルを探す</strong><small>Googleドライブの資料・更新状況を確認</small></span></button></section>`;
 }
 function renderCat(id){
@@ -193,6 +196,7 @@ function renderCat(id){
   if(id==="gijiroku") return renderMinutes();
   if(id==="docs") return renderDocs();
   if(id==="files") return renderFiles();
+  if(id==="drive") return renderDrive();
   const c=CATS.find(x=>x.id===id); document.title=c.name+" - 豊橋YEG 会員ガイド";
   const fs=FAQS.filter(f=>f.cat===id), docs=REGS.filter(r=>r.cat===id);
   $main.innerHTML = `<h1 class="lead">${esc(c.name)}</h1><p class="sub">質問を開いて、説明と根拠を確認。</p>
@@ -452,6 +456,7 @@ function renderResults(raw){
   }
   if(/議事録|決まった|決定事項/.test(raw)&&MINUTES.length) h+=`<h2>議事録</h2><div class="mlist">${MINUTES.slice(0,3).map(x=>minuteCard(x,{max:3})).join("")}</div><p><button class="text-button" data-cat="gijiroku">議事録の一覧を見る</button></p>`;
   if(/計画書|事業計画/.test(raw)&&GUIDE) h+=`<h2>計画書の使い方</h2><div class="list"><button class="row" style="display:block;width:100%;text-align:left;padding:18px 22px" data-cat="keikaku"><div class="q" style="font-weight:650">つくる→上程する→会議のあと→事業のあと の手順を見る</div><div class="s" style="color:var(--muted)">どのシートのどのセルに入力するか、注意点と最終確認チェックつき</div></button></div>`;
+  if(/ドライブ|drive|フォルダ|アップ|格納|置き場|共有|リンク|URL|url|アクセス権|スター/.test(raw)&&regById.drive) h+=`<h2>Googleドライブの使い方</h2><div class="list"><button class="row" style="display:block;width:100%;text-align:left;padding:18px 22px" data-cat="drive"><div class="q" style="font-weight:650">フォルダの地図・提出の仕方・名前の付け方を画面つきで見る</div><div class="s" style="color:var(--muted)">議案フォルダの作り方、URLの連絡、計画書のコピー、スマホでの開き方</div></button></div>`;
   const nq=raw.replace(/継承/g,"承継");
   const coms=COMS.filter(c=>nq.includes(c+"委員会")||(nq.includes(c)&&c.length>=3)).slice(0,2);
   coms.forEach(c=>{ const pr=comProfile(c); if(pr.length) h+=`<h2>${esc(c)}委員会のまとめ</h2><div class="list"><div style="padding:16px 22px"><dl class="kv">${pr.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="refs">${refBtn("soshiki","O-2")}${refBtn("kpi2027","K-2")}${refBtn("shishin","S-2")}${refBtn("yosan","Y-3")}</div></div></div>`; });
@@ -472,6 +477,28 @@ function renderResults(raw){
   if(!h) h=`<p class="empty">見つかりませんでした。別の言葉で探すか、メニューの分類から選んでください。定めのない事項は事務局へご確認ください。</p>`;
   $main.innerHTML=`<div class="results-head"><p class="eyebrow">ガイド内を検索</p><h1 class="lead">「${esc(raw)}」の検索結果</h1><p class="sub">答えの要点と、根拠となる資料を確認できます。</p></div>`+h;
 }
+const artExtras = a => `${a.img?`<figure class="shot"><a href="img/drive/${esc(a.img)}.svg" target="_blank" rel="noopener"><img src="img/drive/${esc(a.img)}.svg" alt="${esc(a.title||"")}の画面イメージ" loading="lazy"></a><figcaption>画面イメージ（タップで拡大）</figcaption></figure>`:""}${a.links&&a.links.length?`<div class="d-links">${a.links.map(([l,u])=>`<a class="btn-line" href="${esc(u)}" target="_blank" rel="noopener">${ICONS.ext}${esc(l)}</a>`).join("")}</div>`:""}`;
+const dTable = t => `<div class="tbl"><table class="d-table"><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-label="${esc(t.head[i]||"")}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const dText = t => { const L=(t||"").split("\n").filter(Boolean); const st=L.filter(x=>/^\d+\.\s/.test(x)), other=L.filter(x=>!/^\d+\.\s/.test(x));
+  return `${st.length?`<ol class="d-steps">${st.map(x=>`<li>${esc(x.replace(/^\d+\.\s*/,""))}</li>`).join("")}</ol>`:""}${other.map(x=>`<p class="d-p">${esc(x)}</p>`).join("")}`; };
+const DRIVE_SCENES=[["D-3","議案を出す"],["D-4","フォルダを作る"],["D-5","URLを連絡"],["D-6","計画書をコピー"],["D-2","フォルダの地図"],["D-8","名前の付け方"],["D-11","スマホで見る"],["D-12","困ったとき"]];
+function renderDrive(){
+  const r=regById.drive; const c=CATS.find(x=>x.id==="drive"); document.title=c.name+" - 豊橋YEG 会員ガイド";
+  if(!r){ $main.innerHTML=`<h1 class="lead">${esc(c.name)}</h1><p class="empty">準備中です。</p>`; return; }
+  const A=Object.fromEntries(r.articles.map(a=>[a.no,a]));
+  const first=A["D-1"]; const three=(first&&first.text||"").split("\n").map(x=>x.replace(/^\d+\.\s*/,"")).filter(Boolean);
+  const one=(window.SOURCES||[]).find(x=>x.docId==="drive");
+  const order=["D-3","D-4","D-5","D-6","D-2","D-7","D-8","D-9","D-10","D-11","D-12"].filter(n=>A[n]);
+  const fs=FAQS.filter(f=>f.cat==="drive");
+  $main.innerHTML=`<h1 class="lead">Googleドライブの使い方</h1><p class="sub">令和9年度のフォルダと運営規定に合わせた手順です。画面はイメージで、赤い番号の順に押します。</p>
+    <div class="k-actions"><a class="primary-button" href="${esc(FILES_ROOT)}" target="_blank" rel="noopener">${ICONS.ext}Googleドライブを開く</a>${one?`<a class="btn-line" href="https://docs.google.com/document/d/${esc(one.driveId)}/edit" target="_blank" rel="noopener">${ICONS.docs}1枚版の説明書を開く</a>`:""}<button class="btn-line" data-reg="drive">${ICONS.docs}全文を読む</button></div>
+    ${three.length?`<section class="d-three">${three.map((t,i)=>`<div class="d-three-card"><span class="d-num">${i+1}</span><p>${esc(t)}</p></div>`).join("")}</section>`:""}
+    <h2>やりたいことから選ぶ</h2><div class="d-scenes">${DRIVE_SCENES.filter(([n])=>A[n]).map(([n,l])=>`<button class="chip" data-dsec="${esc(n)}">${esc(l)}</button>`).join("")}</div>
+    ${order.map(n=>{ const a=A[n]; return `<section class="d-card" id="d-${esc(n)}"><h2>${esc(a.title)}</h2>${a.img?`<div class="d-body has-img"><div>${dText(a.text)}${a.table?dTable(a.table):""}</div>${artExtras({img:a.img,title:a.title})}</div>`:`${dText(a.text)}${a.table?dTable(a.table):""}`}${artExtras({links:a.links})}</section>`; }).join("")}
+    ${fs.length?`<h2>よくある質問</h2><div class="list">${fs.map(f=>faqRow(f)).join("")}</div>`:""}
+    <p class="d-foot">出典：${esc(r.revised)}。${esc(r.notes||"")}</p>`;
+  $main.querySelectorAll("[data-dsec]").forEach(b=>b.onclick=()=>{ const el=document.getElementById("d-"+b.dataset.dsec); if(el) el.scrollIntoView({block:"start",behavior:"smooth"}); });
+}
 function renderDoc(rid,ano){
   const r=regById[rid]; if(!r){ renderHome(); return; }
   const isMin=r.group==="議事録"; setTabs(isMin?"gijiroku":(r.cat||"docs")); document.title=r.title+" - 豊橋YEG 会員ガイド";
@@ -483,7 +510,7 @@ function renderDoc(rid,ano){
     <p><button class="chip" id="openall">${isMin?"すべて閉じる":"すべて開く"}</button></p>
     <div class="list">${r.articles.map(a=>`<div class="row art${a.no===ano||isMin?" open":""}" id="a-${esc(a.no)}"><button data-toggle aria-expanded="false"><div class="q">${esc(a.no)}　${esc(a.title||"")}</div></button>
       <div class="more">${a.table?`<div class="tbl"><table><thead><tr>${a.table.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${a.table.rows.map(row=>`<tr>${row.map(c=>`<td>${hl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
-      ${a.text?`<div class="t">${hl(a.text)}</div>`:""}${a.note?`<div class="note">注：${esc(a.note)}</div>`:""}</div></div>`).join("")}</div></div>`;
+      ${a.text?`<div class="t">${hl(a.text)}</div>`:""}${artExtras(a)}${a.note?`<div class="note">注：${esc(a.note)}</div>`:""}</div></div>`).join("")}</div></div>`;
   document.getElementById("back").onclick=goBack;
   document.getElementById("openall").onclick=e=>{ const all=[...$main.querySelectorAll(".row.art")]; const open=!all.every(x=>x.classList.contains("open")); all.forEach(x=>x.classList.toggle("open",open)); e.target.textContent=open?"すべて閉じる":"すべて開く"; };
   if(ano){ const el=document.getElementById("a-"+ano); if(el) requestAnimationFrame(()=>el.scrollIntoView({block:"center"})); } else window.scrollTo(0,0);
