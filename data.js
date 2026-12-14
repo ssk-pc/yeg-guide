@@ -1,6 +1,6 @@
 // 豊橋商工会議所青年部 規則・内規・運営資料 データ
 // このファイルだけを書き換えれば検索ツールの内容が更新されます。
-window.DATA_UPDATED = "2026-12-13";
+window.DATA_UPDATED = "2026-12-14";
 window.SOURCES = [
  {
   "docId": "shoshin",
@@ -36,7 +36,7 @@ window.SOURCES = [
   "docId": "yoshiki",
   "driveId": "1uA92dRpcsmp-Pip7YpfBMV9U0tnhOvtj",
   "name": "委員会会議次第テンプレート.docx",
-  "modified": "2026-12-07T16:26:58.185Z"
+  "modified": "2026-12-13T15:17:26.468Z"
  },
  {
   "docId": "yoshiki",
@@ -60,7 +60,7 @@ window.SOURCES = [
   "docId": "yoshiki",
   "driveId": "139tMgONFZMQ51HAdmPcWNp9Pm29iVTMqxN5ZaRcbBzo",
   "name": "（仮）事業計画書_令和9年度版",
-  "modified": "2026-12-13T05:46:18.373Z"
+  "modified": "2026-12-13T15:15:23.853Z"
  },
  {
   "docId": "yoshiki",
@@ -169,6 +169,12 @@ window.SOURCES = [
   "driveId": "1hcT3iT4j7qXSBwe-IMyEE3bPSXo6V6OrygkPcrpv1ic",
   "name": "豊橋YEG Googleドライブの使い方（令和9年度・1枚版）",
   "modified": "2026-12-13T15:46:00.000Z"
+ },
+ {
+  "docId": "drive",
+  "driveId": "15Ob-hnZvTINZNI9AMZsRZwtTx5ZXpR9xVFCWj9yJfvM",
+  "name": "豊橋YEG Googleドライブ利用マニュアル（令和9年度版）",
+  "modified": "2026-12-13T16:06:42.612Z"
  }
 ];
 window.FILES = [
@@ -212,7 +218,7 @@ window.FILES = [
   "id": "16Wnpf6g_cKBksYlVj8vYZjJfORAfRh9m9w912A0e6Qc",
   "name": "00_豊橋YEG会員ガイド｜サイトの入口と使い方（令和9年度）",
   "folder": "01_委員会別資料/00_運営資料＿委員会運営マニュアル",
-  "modified": "2026-12-12",
+  "modified": "2026-12-13",
   "doc": "",
   "type": "gdoc",
   "url": "https://docs.google.com/document/d/16Wnpf6g_cKBksYlVj8vYZjJfORAfRh9m9w912A0e6Qc/edit"
@@ -239,7 +245,7 @@ window.FILES = [
   "id": "1uA92dRpcsmp-Pip7YpfBMV9U0tnhOvtj",
   "name": "委員会会議次第テンプレート.docx",
   "folder": "01_委員会別資料/01_◯◯◯◯◯委員会委員会資料",
-  "modified": "2026-12-07",
+  "modified": "2026-12-13",
   "doc": "yoshiki",
   "type": "doc",
   "url": "https://drive.google.com/file/d/1uA92dRpcsmp-Pip7YpfBMV9U0tnhOvtj/view"
@@ -347,7 +353,7 @@ window.FILES = [
   "id": "1ws6pPqVdiqv110xzkGBbrF5W3b_7XA8w",
   "name": "01_令和９年度組織図・役割・基本方針（案）.xlsx(旧版)",
   "folder": "執行グループ/02_組織図・基本方針",
-  "modified": "2026-11-14",
+  "modified": "2026-12-14",
   "doc": "soshiki",
   "type": "sheet",
   "url": "https://drive.google.com/file/d/1ws6pPqVdiqv110xzkGBbrF5W3b_7XA8w/view"
@@ -382,7 +388,7 @@ window.FILES = [
  {
   "id": "1bIAXdZyWpcmPBNIaMeE14wGVl_6apxZe",
   "name": "第１回正副会長予定者会議　次第.docx",
-  "folder": "02_正副会長会議",
+  "folder": "03_正副会長会議",
   "modified": "2026-12-09",
   "doc": "",
   "type": "doc",
@@ -391,7 +397,7 @@ window.FILES = [
  {
   "id": "1y4iB72pcCsmtbBNP0xckoSzPyGYuOJn4",
   "name": "役員予定者　初顔　次第.docx",
-  "folder": "03_役員会",
+  "folder": "02_役員会",
   "modified": "2026-11-24",
   "doc": "",
   "type": "doc",
@@ -400,7 +406,7 @@ window.FILES = [
  {
   "id": "1msb25bgBfdwYUASssqqzzO6e2YeC66CB",
   "name": "01_令和９年度組織図・役割・基本方針（案）（名称変更版）.xlsx_(11月27日版)",
-  "folder": "会議次第などからのリンク",
+  "folder": "02_役員会",
   "modified": "2026-11-27",
   "doc": "soshiki",
   "type": "sheet",
@@ -472,7 +478,7 @@ window.FILES = [
  {
   "id": "1UPFVA5lNVOJe754B64ZYtRsfQbQp_tL2",
   "name": "豊橋YEG基本資料【運営編】令和9年度版_修正済.docx",
-  "folder": "会議次第などからのリンク",
+  "folder": "03_正副会長会議",
   "modified": "2026-12-06",
   "doc": "unei",
   "type": "doc",
@@ -499,7 +505,7 @@ window.FILES = [
  {
   "id": "172vrRwhoNl3IU4PoLpROHFlRFFgouJtf",
   "name": "委員長・副委員長・運営幹事セミナー構成_修正版.docx",
-  "folder": "会議次第などからのリンク",
+  "folder": "03_正副会長会議",
   "modified": "2026-12-02",
   "doc": "",
   "type": "doc",
@@ -535,7 +541,7 @@ window.FILES = [
  {
   "id": "1lFJ1cm_x7equsxXKQHPZ1nS_xhzq7NKj",
   "name": "削除2.pdf",
-  "folder": "フライング交流会",
+  "folder": "03_正副会長会議/フライング交流会",
   "modified": "2026-12-09",
   "doc": "",
   "type": "pdf",
@@ -594,6 +600,132 @@ window.FILES = [
   "doc": "keikaku_exec",
   "type": "pdf",
   "url": "https://drive.google.com/file/d/142IPlHYCyeMzz-HdtrPlxiK38ubCUQ60/view"
+ },
+ {
+  "id": "15Ob-hnZvTINZNI9AMZsRZwtTx5ZXpR9xVFCWj9yJfvM",
+  "name": "豊橋YEG Googleドライブ利用マニュアル（令和9年度版）",
+  "folder": "Googledrive使用方法",
+  "modified": "2026-12-13",
+  "doc": "drive",
+  "type": "gdoc",
+  "url": "https://docs.google.com/document/d/15Ob-hnZvTINZNI9AMZsRZwtTx5ZXpR9xVFCWj9yJfvM/edit"
+ },
+ {
+  "id": "1hcT3iT4j7qXSBwe-IMyEE3bPSXo6V6OrygkPcrpv1ic",
+  "name": "豊橋YEG Googleドライブの使い方（令和9年度・1枚版）",
+  "folder": "Googledrive使用方法",
+  "modified": "2026-12-13",
+  "doc": "drive",
+  "type": "gdoc",
+  "url": "https://docs.google.com/document/d/1hcT3iT4j7qXSBwe-IMyEE3bPSXo6V6OrygkPcrpv1ic/edit"
+ },
+ {
+  "id": "1J_8Jwlq7wxqqh_-UMOhLiVs5l_YxTTkA",
+  "name": "豊橋YEG Googleドライブ利用マニュアル（令和9年度版）.pdf",
+  "folder": "Googledrive使用方法",
+  "modified": "2026-12-13",
+  "doc": "drive",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1J_8Jwlq7wxqqh_-UMOhLiVs5l_YxTTkA/view"
+ },
+ {
+  "id": "15EZEdwqzU7-36c_K9_XUTijZ7MVEf8UR",
+  "name": "01_Google アカウントの作成方法について.docx(旧版)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/15EZEdwqzU7-36c_K9_XUTijZ7MVEf8UR/view"
+ },
+ {
+  "id": "11f4z6R-i7Y7IW2y48uEHqNiEfvZOit4D",
+  "name": "02_Google ドライブの使用方法.docx(旧版)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/11f4z6R-i7Y7IW2y48uEHqNiEfvZOit4D/view"
+ },
+ {
+  "id": "1p0miEHWPWWIOfLK_xcAN8X0je8F2tBx9",
+  "name": "03_ファイルやフォルダに階層ごとに編集権限を付与するには.docx(旧版)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1p0miEHWPWWIOfLK_xcAN8X0je8F2tBx9/view"
+ },
+ {
+  "id": "1Oib5xjuF5uL2T6ojhB8xLCA0iHI8HRXI",
+  "name": "04_Google スプレッドシートの編集履歴を確認する方法.docx のコピー.docx(旧版)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1Oib5xjuF5uL2T6ojhB8xLCA0iHI8HRXI/view"
+ },
+ {
+  "id": "1tok2GZLpN8_WkFCZ3wqbcEPpeDDAYRnH",
+  "name": "05_Google ドキュメントの編集履歴を確認する方法.docx のコピー.docx(旧版)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1tok2GZLpN8_WkFCZ3wqbcEPpeDDAYRnH/view"
+ },
+ {
+  "id": "1Z3X0Bc4du81jKrU09uriuro-18cZE8n_",
+  "name": "06_Google ドライブでファイルを誤って削除してしまった場合.docx のコピー.docx(旧版)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1Z3X0Bc4du81jKrU09uriuro-18cZE8n_/view"
+ },
+ {
+  "id": "1P5lCf67v8v-wRBccV3j6V80bU2ig257T",
+  "name": "07_Google ドライブに他の人を「招待する方法」.docx のコピー.docx(旧版)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1P5lCf67v8v-wRBccV3j6V80bU2ig257T/view"
+ },
+ {
+  "id": "1dBzvZ3iU1gBJXi7-jMLVL5WLDwfcw9bo",
+  "name": "googleドライブ上程方法動画.mp4 のコピー.mp4(旧版・動画)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "",
+  "url": "https://drive.google.com/file/d/1dBzvZ3iU1gBJXi7-jMLVL5WLDwfcw9bo/view"
+ },
+ {
+  "id": "1MEABvVXJ5ffPzUa1YTc_2PiEdPebp6cC",
+  "name": "上程方法ファイル移動無し（リンクのみ）.mp4 のコピー.mp4(旧版・動画)",
+  "folder": "Googledrive使用方法/旧版（以前の説明書・動画）",
+  "modified": "2026-09-05",
+  "doc": "",
+  "type": "",
+  "url": "https://drive.google.com/file/d/1MEABvVXJ5ffPzUa1YTc_2PiEdPebp6cC/view"
+ },
+ {
+  "id": "1AYWX_gTWb_1nC8-FjHjvfuqxbDr4aMbOk_qwfq58nTw",
+  "name": "豊橋YEG 会員ガイド 引き継ぎ書",
+  "folder": "執行グループ/特命理事引継ぎ",
+  "modified": "2026-12-13",
+  "doc": "",
+  "type": "gdoc",
+  "url": "https://docs.google.com/document/d/1AYWX_gTWb_1nC8-FjHjvfuqxbDr4aMbOk_qwfq58nTw/edit"
+ },
+ {
+  "id": "1ALv7ByPly728DAP0f5DrNTJefiMQDTIl",
+  "name": "会員ガイド_ひな形一式.zip",
+  "folder": "執行グループ/特命理事引継ぎ",
+  "modified": "2026-12-13",
+  "doc": "",
+  "type": "",
+  "url": "https://drive.google.com/file/d/1ALv7ByPly728DAP0f5DrNTJefiMQDTIl/view"
  }
 ];
 window.FILES_ROOT = "https://drive.google.com/drive/folders/1IkjlrztbfPJntVGYjQwcOBKm5GImp_3_";
@@ -2023,7 +2155,7 @@ window.GUIDE = {
    "ホーム",
    "全員",
    "いつでも",
-   "準備状況・未対応件数・変更記録・添付資料一覧"
+   "準備状況・未対応件数・変更記録・添付資料一覧・会員ガイドへのリンク(D12)"
   ],
   [
    "基本情報",
@@ -4215,12 +4347,12 @@ window.REGULATIONS = [
   "group": "運営資料",
   "title": "様式・テンプレートの使い方",
   "revised": "委員会別資料フォルダ・案内文テンプレートフォルダ",
-  "notes": "各様式は「ファイル」タブから原本を開けます(Googleドライブの閲覧権限が必要です)。\n2026年12月8日更新：委員会会議次第テンプレートのスケジュール確認欄に検索ツールへのリンクが追加されました。",
+  "notes": "各様式は「ファイル」タブから原本を開けます(Googleドライブの閲覧権限が必要です)。\n2026年12月8日更新：委員会会議次第テンプレートのスケジュール確認欄に検索ツールへのリンクが追加されました。\n2026年12月14日更新：委員会会議次第テンプレート(2026年12月13日版)の検索ツールへのリンク先が新しいURL(https://ssk-pc.github.io/yeg-guide/)に変わりました。項目・順番の変更はありません。",
   "articles": [
    {
     "no": "T-1",
     "title": "委員会会議 次第テンプレート",
-    "text": "見出し：令和9年度 豊橋商工会議所青年部○○委員会 第○回委員会会議 次第／日時(例 19:00〜20:00)・場所・司会／出席予定者(●オンライン参加 ★欠席者)。\n1 綱領朗読、指針・行動指針唱和 → 2 委員長挨拶 → 3 議事 → 4 報告・連絡事項 → 5 出向者報告 → 6 副会長所見 → 7 スケジュール確認。\nスケジュール確認欄の末尾に「TOYOHASHI YEG 検索ツール」へのリンクが入っています(2026年12月7日版)。"
+    "text": "見出し：令和9年度 豊橋商工会議所青年部○○委員会 第○回委員会会議 次第／日時(例 19:00〜20:00)・場所・司会／出席予定者(●オンライン参加 ★欠席者)。\n1 綱領朗読、指針・行動指針唱和 → 2 委員長挨拶 → 3 議事 → 4 報告・連絡事項 → 5 出向者報告 → 6 副会長所見 → 7 スケジュール確認。\nスケジュール確認欄の末尾に「TOYOHASHI YEG 検索ツール」へのリンク(https://ssk-pc.github.io/yeg-guide/)が入っています(2026年12月13日版)。"
    },
    {
     "no": "T-2",
@@ -4580,7 +4712,7 @@ window.REGULATIONS = [
   "group": "運営資料",
   "title": "事業計画書 委員会向け 作成・修正マニュアル",
   "revised": "版1.0 2026年12月13日(対象様式：2026年12月13日確認版)",
-  "notes": "対象：委員長・副委員長・運営幹事・担当メンバー。セル番号は行を追加する前の様式が基準です。行を追加した場合は見出しと照合してください。パソコンでの操作が中心です。\n2026年12月13日更新：執行グループ/計画書マニュアルに、本マニュアルのPDF版と委員会向け説明スライド「豊橋YEG_計画書の使い方.pptx」(15分・全15枚)が追加されました。スライドの内容(基本情報→計画書→上程管理→指摘事項管理の順、予算N列・決算R列・繰越金82行・申し送りE102など)は本マニュアルと同じです。",
+  "notes": "対象：委員長・副委員長・運営幹事・担当メンバー。セル番号は行を追加する前の様式が基準です。行を追加した場合は見出しと照合してください。パソコンでの操作が中心です。\n2026年12月13日更新：執行グループ/計画書マニュアルに、本マニュアルのPDF版と委員会向け説明スライド「豊橋YEG_計画書の使い方.pptx」(15分・全15枚)が追加されました。スライドの内容(基本情報→計画書→上程管理→指摘事項管理の順、予算N列・決算R列・繰越金82行・申し送りE102など)は本マニュアルと同じです。\n2026年12月14日確認：事業計画書(2026年12月13日 15:15更新)のシート構成・セル番地・上程ルールに変更はありません。ホームD12「計画書の調べ物」から会員ガイド(https://ssk-pc.github.io/yeg-guide/)を開けます。",
   "articles": [
    {
     "no": "0",
@@ -5224,7 +5356,7 @@ window.REGULATIONS = [
   "group": "運営資料",
   "title": "Googleドライブの使い方(令和9年度)",
   "revised": "2026年12月14日作成(運営規定 令和9年度版・修正済に準拠)",
-  "notes": "運営規定の上程ルールと、令和9年度のGoogleドライブのフォルダ構成をもとにまとめた説明です。画面は操作の流れを示すイメージです。詳しいマニュアル(全9章)と1枚版は「Googledrive使用方法」フォルダにあります。",
+  "notes": "運営規定の上程ルールと、令和9年度のGoogleドライブのフォルダ構成をもとにまとめた説明です。画面は操作の流れを示すイメージです。詳しいマニュアル(全9章)と1枚版は「Googledrive使用方法」フォルダにあります。\n2026年12月14日更新：利用マニュアル(Googleドキュメント版、2026年12月13日更新)に合わせ、フォルダの地図の「04_上程」に「使い方は執行グループの指示に従う」を追記。マニュアル冒頭の会員ガイドのURLは https://ssk-pc.github.io/yeg-guide/ です。",
   "articles": [
    {
     "no": "D-1",
@@ -5260,7 +5392,7 @@ window.REGULATIONS = [
       ],
       [
        "04_上程",
-       "上程する議案",
+       "上程する議案(使い方は執行グループの指示に従う)",
        "担当副会長・執行グループ"
       ],
       [
