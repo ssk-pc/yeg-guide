@@ -1,6 +1,6 @@
 // 豊橋商工会議所青年部 規則・内規・運営資料 データ
 // このファイルだけを書き換えれば検索ツールの内容が更新されます。
-window.DATA_UPDATED = "2026-12-14";
+window.DATA_UPDATED = "2026-12-16";
 window.SOURCES = [
  {
   "docId": "shoshin",
@@ -175,6 +175,18 @@ window.SOURCES = [
   "driveId": "15Ob-hnZvTINZNI9AMZsRZwtTx5ZXpR9xVFCWj9yJfvM",
   "name": "豊橋YEG Googleドライブ利用マニュアル（令和9年度版）",
   "modified": "2026-12-13T16:06:42.612Z"
+ },
+ {
+  "docId": "yegway",
+  "driveId": "1L9Cf1CewODJBhWxbbKqlxUEyhXdJkcIy",
+  "name": "YEGWAY.pdf(第1回役員予定者会議 資料)",
+  "modified": "2026-12-15T12:47:28.358Z"
+ },
+ {
+  "docId": "manual",
+  "driveId": "1eeqZDk5-_lcBoSnbqKrhFvBjnQTJ5EEJ",
+  "name": "豊橋YEG_委員会運営マニュアル_令和9年度版_運営幹事反映.docx",
+  "modified": "2026-12-15T12:03:46.889Z"
  }
 ];
 window.FILES = [
@@ -726,13 +738,238 @@ window.FILES = [
   "doc": "",
   "type": "",
   "url": "https://drive.google.com/file/d/1ALv7ByPly728DAP0f5DrNTJefiMQDTIl/view"
+ },
+ {
+  "id": "14Ipw7cZoMDYUP_9r3ju9zc_hm0NWn-ch",
+  "name": "第１回役員会予定者会議　次第.docx(12月22日開催)",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/14Ipw7cZoMDYUP_9r3ju9zc_hm0NWn-ch/view?usp=drivesdk"
+ },
+ {
+  "id": "1L9Cf1CewODJBhWxbbKqlxUEyhXdJkcIy",
+  "name": "YEGWAY.pdf(代表者・全員の読み分け付き)",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "yegway",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1L9Cf1CewODJBhWxbbKqlxUEyhXdJkcIy/view?usp=drivesdk"
+ },
+ {
+  "id": "1ajCLo_80NOJxMMVJlc77pzLVSmULH1zG",
+  "name": "令和９年度会長所信（案）20261122.pdf",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "shoshin",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1ajCLo_80NOJxMMVJlc77pzLVSmULH1zG/view?usp=drivesdk"
+ },
+ {
+  "id": "1SEgayTAk_8raJfWspJmrcK6hJWZZFgLj",
+  "name": "スローガン説明.jpg",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "shoshin",
+  "type": "img",
+  "url": "https://drive.google.com/file/d/1SEgayTAk_8raJfWspJmrcK6hJWZZFgLj/view?usp=drivesdk"
+ },
+ {
+  "id": "1C6f7vsXodoer6UlZQ-uBrlzdJVLQ9YRK",
+  "name": "01_令和９年度組織図・役割・基本方針（案）（名称変更版）.xlsx_",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "soshiki",
+  "type": "sheet",
+  "url": "https://drive.google.com/file/d/1C6f7vsXodoer6UlZQ-uBrlzdJVLQ9YRK/view?usp=drivesdk"
+ },
+ {
+  "id": "1MkVz0BPhbx3f-dzKG5nb5wuFfLOldOmv",
+  "name": "運営幹事の職責について.pdf",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "kanji",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1MkVz0BPhbx3f-dzKG5nb5wuFfLOldOmv/view?usp=drivesdk"
+ },
+ {
+  "id": "1CltuB2TWwOq726Lpjo6LyLL1hOLqvQGP",
+  "name": "運営幹事・副委員長　補足資料.pdf",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1CltuB2TWwOq726Lpjo6LyLL1hOLqvQGP/view?usp=drivesdk"
+ },
+ {
+  "id": "1PtjFFE-5B_u18o63NGpJQ2z5EnyZhgIn",
+  "name": "豊橋YEG基本資料【運営編】令和9年度版_修正済.docx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "unei",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1PtjFFE-5B_u18o63NGpJQ2z5EnyZhgIn/view?usp=drivesdk"
+ },
+ {
+  "id": "1zI0Kz3w7FYRKGQhMjsPu1iQegrB7_Ue0",
+  "name": "豊橋YEG基本資料【運営編】令和９年度版.docx(修正前)",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "unei",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1zI0Kz3w7FYRKGQhMjsPu1iQegrB7_Ue0/view?usp=drivesdk"
+ },
+ {
+  "id": "1eeqZDk5-_lcBoSnbqKrhFvBjnQTJ5EEJ",
+  "name": "豊橋YEG_委員会運営マニュアル_令和9年度版_運営幹事反映.docx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "manual",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1eeqZDk5-_lcBoSnbqKrhFvBjnQTJ5EEJ/view?usp=drivesdk"
+ },
+ {
+  "id": "1RDdLR5fsK6n-q6z0ZKpy78-jZHeXP52r",
+  "name": "委員長・副委員長・運営幹事セミナー構成_修正版.docx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1RDdLR5fsK6n-q6z0ZKpy78-jZHeXP52r/view?usp=drivesdk"
+ },
+ {
+  "id": "1OoeTX36FqAWPOQzfToSzf84LzcELQgGa",
+  "name": "委員会希望制及びドラフト会議について.docx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1OoeTX36FqAWPOQzfToSzf84LzcELQgGa/view?usp=drivesdk"
+ },
+ {
+  "id": "1nT_Q9BwE4ZGg86PkrXwLZXlv2sjyO7du",
+  "name": "令和9年度ドラフトリスト2026.12.01現在.xlsx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "sheet",
+  "url": "https://drive.google.com/file/d/1nT_Q9BwE4ZGg86PkrXwLZXlv2sjyO7du/view?usp=drivesdk"
+ },
+ {
+  "id": "11h4z8EeeX103HurBzuGI0VBCza-E4f7y",
+  "name": "令和9年度ドラフトリスト2026.12.01現在.xlsx のコピー.xlsx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "sheet",
+  "url": "https://drive.google.com/file/d/11h4z8EeeX103HurBzuGI0VBCza-E4f7y/view?usp=drivesdk"
+ },
+ {
+  "id": "12pc9nxsOzXXN5HZmMs5aLdVbQa1juNV6",
+  "name": "令和9年度役員リスト.pdf",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/12pc9nxsOzXXN5HZmMs5aLdVbQa1juNV6/view?usp=drivesdk"
+ },
+ {
+  "id": "1SDWc-GIOy8GYzH_h-jp7O1xY3Li0WXie",
+  "name": "令和9年度＿年間スケジュール.xlsx(会議資料フォルダ内のコピー・原本と内容が異なる)",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "sheet",
+  "url": "https://drive.google.com/file/d/1SDWc-GIOy8GYzH_h-jp7O1xY3Li0WXie/view?usp=drivesdk"
+ },
+ {
+  "id": "1QfsXl_Fs-L27MLJGlk0kv3N6mPV7Gam-",
+  "name": "会議・行事一覧_2026年12月-2027年3月-v2 (1).docx(今後のスケジュール)",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1QfsXl_Fs-L27MLJGlk0kv3N6mPV7Gam-/view?usp=drivesdk"
+ },
+ {
+  "id": "16mOk3AVaB8r7y4oINHAdtLSOBopqFdfv",
+  "name": "C05-01　募集案内文.pdf(令和9年度東海ブロックYEG 専門委員募集)",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/東海ブロック募集",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/16mOk3AVaB8r7y4oINHAdtLSOBopqFdfv/view?usp=drivesdk"
+ },
+ {
+  "id": "1e_92ONFxM8akGZxmi7cpyjPONjn8CNof",
+  "name": "C05-02　募集要項.pdf(令和9年度東海ブロックYEG 専門委員募集要項)",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/東海ブロック募集",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1e_92ONFxM8akGZxmi7cpyjPONjn8CNof/view?usp=drivesdk"
+ },
+ {
+  "id": "13EYreraMyyV_lXz1TFkpQMx1e3ea7tzZ",
+  "name": "20261209_R9岡崎・浜松・豊橋YEGフライング交流会案内文回答票（岡崎YEG様）.docx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/フライング交流会",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/13EYreraMyyV_lXz1TFkpQMx1e3ea7tzZ/view?usp=drivesdk"
+ },
+ {
+  "id": "18ba3CpKsUJmBZhiM1j44HMSx3XxhcSZA",
+  "name": "20261209_R9岡崎・浜松・豊橋YEGフライング交流会案内文回答票（浜松YEG様）.docx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/フライング交流会",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/18ba3CpKsUJmBZhiM1j44HMSx3XxhcSZA/view?usp=drivesdk"
+ },
+ {
+  "id": "1FZB_D02BSe9hSYEeKsiBi7V6osoHQtMR",
+  "name": "削除.pdf",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/フライング交流会",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1FZB_D02BSe9hSYEeKsiBi7V6osoHQtMR/view?usp=drivesdk"
+ },
+ {
+  "id": "1nPEDcQeQ69q0pvO91mEQVI1uVfVuO6lS",
+  "name": "削除2.pdf",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/フライング交流会",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "pdf",
+  "url": "https://drive.google.com/file/d/1nPEDcQeQ69q0pvO91mEQVI1uVfVuO6lS/view?usp=drivesdk"
+ },
+ {
+  "id": "1EMvyTROlYo0z7BVyenV8h_O5H4GViThM",
+  "name": "豊橋YEG_令和9年度_委員長・副委員長・運営幹事セミナー資料 (1).pptx",
+  "folder": "会議次第などからのリンク",
+  "modified": "2026-12-15",
+  "doc": "",
+  "type": "slide",
+  "url": "https://drive.google.com/file/d/1EMvyTROlYo0z7BVyenV8h_O5H4GViThM/view?usp=drivesdk"
+ },
+ {
+  "id": "1eYpSmcM9VoD0Yzk5Z5DpU3xfFS8EpfCP",
+  "name": "第1回正副会長予定者会議　議事録.docx(役員会次第からのリンク・内容は07_事務局連絡ボックスの議事録と同じ)",
+  "folder": "会議次第などからのリンク",
+  "modified": "2026-12-15",
+  "doc": "gijiroku_20261208_seifuku",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1eYpSmcM9VoD0Yzk5Z5DpU3xfFS8EpfCP/view?usp=drivesdk"
  }
 ];
 window.FILES_ROOT = "https://drive.google.com/drive/folders/1IkjlrztbfPJntVGYjQwcOBKm5GImp_3_";
 window.SCHEDULE = {
  "title": "令和9年度 年間スケジュール",
  "source": "令和9年度＿年間スケジュール.xlsx",
- "note": "原本の委員会別マトリクスでは「組織活性事業【革新委員会】」の実施〇が共創委員会の列に、「ウェルカムYEG【共創委員会】」の実施〇が革新委員会の列に付いています。本ツールでは事業名の【 】内の委員会を担当として表示しています。日付未定の事業は月のみ表示。\n2026年12月9日更新：総務委員会(通常総会・船出式)の協議・審議が1か月前倒し(協議①1/12・審議②1/26・協議③2/9・審議④2/22。従来は2/9〜3/23)。フライング交流会(3/26)の実施〇が「その他」列に付き、対象者は役員・正副(会員は対象外)の表示になりました。",
+ "note": "原本の委員会別マトリクスでは「組織活性事業【革新委員会】」の実施〇が共創委員会の列に、「ウェルカムYEG【共創委員会】」の実施〇が革新委員会の列に付いています。本ツールでは事業名の【 】内の委員会を担当として表示しています。日付未定の事業は月のみ表示。\n2026年12月9日更新：総務委員会(通常総会・船出式)の協議・審議が1か月前倒し(協議①1/12・審議②1/26・協議③2/9・審議④2/22。従来は2/9〜3/23)。フライング交流会(3/26)の実施〇が「その他」列に付き、対象者は役員・正副(会員は対象外)の表示になりました。 2026年12月16日確認：第1回役員予定者会議の資料フォルダ(12月15日)に置かれた年間スケジュールのコピーは、原本(12月8日更新)と内容が異なります(総務委員会の協議・審議が従来どおり2/9〜3/23、出向先の会長会議等の行が無い、YEGDAYが11月3日、懇親会の店の変更など)。本ツールは原本に合わせています。",
  "meetings": [
   {
    "date": "2026-12-08",
@@ -3203,7 +3440,7 @@ window.REGULATIONS = [
   "group": "運営資料",
   "title": "委員会運営マニュアル(仮)",
   "revised": "令和9年度版(対象期間 令和9年4月1日〜令和10年3月31日)",
-  "notes": "委員長・副委員長・運営幹事・委員向けの実務資料です。見出しの番号は原本のページ番号です。原本内で「引用元と資料間で記載が異なる」とされている点(配信期限、報告書の協議回数、役員会議長など)は、担当副会長・専務理事に確認してください。",
+  "notes": "委員長・副委員長・運営幹事・委員向けの実務資料です。見出しの番号は原本のページ番号です。原本内で「引用元と資料間で記載が異なる」とされている点(配信期限、報告書の協議回数、役員会議長など)は、担当副会長・専務理事に確認してください。 2026年12月16日更新：第1回役員予定者会議(2026年12月22日)の資料フォルダに「豊橋YEG_委員会運営マニュアル_令和9年度版_運営幹事反映.docx」が置かれたため、運営幹事の章(R-1)と主な変更点(R-2)を追加しました。p.番号の条は従来版(2026年12月7日版)の要約で、副委員長と運営幹事の分担(出欠の集計など)は反映版と記載が異なります。最新の分担は反映版の原本で確認してください。",
   "articles": [
    {
     "no": "p.1",
@@ -3577,6 +3814,40 @@ window.REGULATIONS = [
     "no": "p.23",
     "title": "委員会で使う記入例",
     "text": "招集通知の項目：令和9年度 第__回 ____委員会／日時／場所／議題／資料の保存先／出欠の回答先と期限／欠席や遅刻の連絡先。\n議事メモの項目：開催日・議長・記録者・出席者／議題・決定事項と未決事項・担当者・期限／役員会からの共有事項／出向者からの報告事項／次回日時と場所。\n上程前の確認：担当副会長の確認を受けた／正式様式を使い必要資料を確認した／計画・予算または実績・決算の内容が一致している／修正箇所を赤字等で明示した／1議案1フォルダにまとめ、期限と提出後の連絡を確認した。"
+   },
+   {
+    "no": "R-1",
+    "title": "運営幹事の職責と位置づけ(運営幹事反映版 第2章)",
+    "text": "運営幹事反映版(第1回役員予定者会議 資料)では、運営幹事の章(第2章)が新設されました。運営幹事は委員会事業の円滑な推進のために委員会ごとに原則1名置く実務サポート役で、決定権はなく、委員会の事務局的な立ち位置です。",
+    "table": {
+     "head": [
+      "区分",
+      "職務・留意事項"
+     ],
+     "rows": [
+      [
+       "位置づけ",
+       "委員会ごとに原則1名。決定権はなく事務局的な立ち位置。委員会事業推進に役立つために置く。"
+      ],
+      [
+       "対内職務",
+       "本会の事業や参加への促し／DX管理(AT〔エンジェルタッチ〕・Googleドライブ管理)／情報の共有発信／スケジュール管理／委員会運営サポート。委員会内の職務であり、他委員会の内部に立ち入る義務はない。"
+      ],
+      [
+       "対外職務",
+       "委員会横断の事項は運営幹事間で調整。運営幹事間の連絡ツール(LINE等)を設定。不明点は運営幹事間で協議・協力し、最終判断は各委員会の委員長。委員会内で決められることは委員会内で決め、委員長間の連絡網とも両立させる。"
+      ],
+      [
+       "組織活性化理事との役割",
+       "組織活性化理事から伝えられた全体の案内を各委員会へ発信。組織活性化理事と連携し、各委員会へ隔たりのない明確な事業案内・発信を行う。"
+      ]
+     ]
+    }
+   },
+   {
+    "no": "R-2",
+    "title": "運営幹事反映版での主な変更点",
+    "text": "・構成を全12章に整理(第2章「運営幹事の職責と位置づけ」を新設)。\n・役割表に「組織活性化理事」(全体の案内を各委員会の運営幹事へ伝達し、連携して発信)を追加。運営幹事の担当は、対内職務(AT・ドライブ等のDX管理、情報の共有発信、スケジュール管理、委員会運営サポート)・対外職務(運営幹事間の調整、連絡ツール設定)・組織活性化理事からの全体案内の発信と記載。\n・副委員長の担当に「出欠確認」が記載され、運営幹事の担当から出欠集計の記載はなくなっています。\n・毎月の委員会：開催中に運営幹事を通じた全体案内・本会事業の参加促進の共有時間を設ける。次第の例の「役員会の報告」「担当と期限の確認」に運営幹事との連携(スケジュール・DX管理への反映)を追記。\n・年間の進め方：年度初めにAT/ドライブ管理体制を確認する。\n・年度初めの確認：運営幹事の配置と運営幹事間の連絡ツール(LINE等)・AT/ドライブ管理体制の確認を追加。担当副会長・執行グループ・事務局に加えて組織活性化理事への連絡方法も確認する。\n・引継ぎ：共有フォルダとアカウント(AT・ドライブ・連絡ツール等)の管理担当の確認を追加。\n・原資料の一覧に「運営幹事の職責について」を追加。"
    }
   ]
  },
@@ -4059,8 +4330,15 @@ window.REGULATIONS = [
     "no": "W-4",
     "title": "行動指針(唱和)",
     "text": "【交流】先導者として常に繋がりや交流に魅力を感じよう。\n【研鑽】先導者としてすべてのものに自己研鑽を求めよう。\n【国際】先導者として視野を世界に広げ国際力を身に付けよう。\n【協働】先導者としてより良い未来へ向けて協働していこう。\n【創造】先導者として地域力の育成・向上を目指し、創造に取り組もう。"
+   },
+   {
+    "no": "W-5",
+    "title": "読み方(代表者・全員の分担)",
+    "text": "第1回役員予定者会議(2026年12月22日)の資料「YEGWAY.pdf」の2ページ目に、読み分けが示されています。\n代表者：「商工会議所青年部、理念体系 YEG WAY」→ Philosophy(フィロソフィ)『社会の永続』の本文を朗読\n代表者「Mission(ミッション)」→ 全員で本文を唱和\n代表者「Vision(ビジョン)」→『豊橋YEG中期ビジョン』As a Leader 〜先導者として夢を抱き 共に進もう〜(代表者が朗読)\n代表者「Value(バリュー)」→ 全員で本文を唱和\n代表者「豊橋YEG 行動指針」→ 代表者が項目名(交流・研鑽・国際・協働・創造)を読み、全員がそれぞれの本文を唱和",
+    "note": "原本2ページ目の見出しは「Visio(ビジョン)」と表記されています(原本の表記のまま)。"
    }
-  ]
+  ],
+  "notes": "2026年12月16日更新：第1回役員予定者会議の資料「YEGWAY.pdf」(代表者・全員の読み分け付き)を出典に追加し、W-5を追加。本文(W-1〜W-4)に変更はありません。"
  },
  {
   "id": "soshiki",
@@ -6329,6 +6607,10 @@ window.FAQS = [
    [
     "manual",
     "p.10"
+   ],
+   [
+    "manual",
+    "R-1"
    ]
   ]
  },
@@ -6700,8 +6982,8 @@ window.FAQS = [
   "q": "会議の最初に唱和するもの(YEG WAY)は?",
   "cat": "vision",
   "s": "Philosophy・Vision朗読、Mission・Value・行動指針を唱和。",
-  "k": "唱和 朗読 綱領 YEG WAY 理念 Mission Vision Value 行動指針",
-  "a": "YEG WAY(理念体系)のうち、<b>Philosophy・Visionを朗読</b>、<b>Mission・Value・行動指針(交流・研鑽・国際・協働・創造)を唱和</b>します。",
+  "k": "唱和 朗読 綱領 YEG WAY 理念 Mission Vision Value 行動指針 代表者 全員 読み分け",
+  "a": "YEG WAY(理念体系)のうち、<b>Philosophy・Visionを朗読</b>、<b>Mission・Value・行動指針(交流・研鑽・国際・協働・創造)を唱和</b>します。<br>読み方：代表者が項目名を読み、Mission・Value・行動指針の本文は<b>全員</b>で唱和します(行動指針は、代表者が「交流」などの項目名、全員が本文)。",
   "refs": [
    [
     "yegway",
@@ -6710,6 +6992,10 @@ window.FAQS = [
    [
     "yegway",
     "W-4"
+   ],
+   [
+    "yegway",
+    "W-5"
    ]
   ]
  },
