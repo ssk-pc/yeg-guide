@@ -585,7 +585,7 @@ function nyukaiBanner(){
   return `<section class="nyu-banner" aria-label="新規入会申込の人数">
     <div class="nyu-bubble"><span class="nyu-k">${esc(now)}の新規入会申込</span><span class="nyu-n"><b>${tm}</b>名</span>${tm>0?'<span class="nyu-wow">ありがとうございます！</span>':""}</div>
     <div class="nyu-side"><div class="nyu-total">${esc(NYU.fiscal||"")}の累計 <b>${tot}</b>名${NYU.joined?`<small>（うち入会済み ${NYU.joined}名）</small>`:""}</div><div class="nyu-upd">${nyuDate()?nyuDate()+" 時点・":""}1日3回自動で更新</div>
-    <div class="nyu-actions">${NYU.formUrl?`<a class="primary-button" href="${esc(NYU.formUrl)}" target="_blank" rel="noopener">${ICONS.nyukai}入会申込フォーム</a>`:`<span class="nyu-wait">申込フォームは準備中です</span>`}${view.v!=="cat"||view.c!=="nyukai"?`<button class="btn-line" data-cat="nyukai">入会の流れ</button>`:""}</div></div></section>`;
+    <div class="nyu-actions">${NYU.formUrl?`<button class="primary-button" data-nyuform>${ICONS.nyukai}入会申込フォームに入力</button>`:`<span class="nyu-wait">申込フォームは準備中です</span>`}${view.v!=="cat"||view.c!=="nyukai"?`<button class="btn-line" data-cat="nyukai">入会の流れ</button>`:""}</div></div></section>`;
 }
 function renderNyukai(){
   document.title="入会申込 - 豊橋YEG 会員ガイド";
@@ -593,6 +593,7 @@ function renderNyukai(){
   const fs=FAQS.filter(f=>f.cat==="member"&&/入会|推薦|新入/.test(f.q+f.k));
   $main.innerHTML=`<h1 class="lead">入会申込</h1><p class="sub">入会を希望する方に、申込フォームのURLを送ってください。申込の人数は下の吹き出しに出ます（名前などの個人情報はこのサイトには出ません）。</p>
     ${nyukaiBanner()}
+    ${NYU.formUrl?`<h2 id="nyu-form-head">入会申込フォーム</h2><p class="sub">このページでそのまま入力・送信できます。入力内容は関係者だけが見られるシートに入り、このサイトには表示されません。うまく表示されないときは <a href="${esc(NYU.formUrl)}" target="_blank" rel="noopener">別の画面で開く</a>。</p><div class="nyu-form"><iframe src="${esc(NYU.formUrl+(NYU.formUrl.includes("?")?"&":"?")+"embedded=true")}" title="入会申込フォーム" loading="lazy">読み込み中…</iframe></div>`:""}
     ${ms.length?`<h2>月ごとの申込数</h2><div class="list nyu-months">${ms.map(m=>`<div class="nyu-m"><span>${esc(m.ym.replace("-","年"))}月</span><span class="nyu-bar"><i style="width:${Math.round((m.n||0)/max*100)}%"></i></span><b>${m.n||0}名</b></div>`).join("")}</div>`:""}
     <h2>入会の流れ</h2><ol class="d-steps"><li>青年部の現会員2名に推薦人になってもらう</li><li>当年度の役員から本会の説明を受ける（説明実施日をフォームに入力）</li><li>入会申込フォームに入力して送信（空欄は「なし」と入力）</li><li>入会者と事業所の代表者が異なる場合は、代表者の承認（記名押印）を別途もらう</li><li>役員会で承認されると入会</li></ol>
     <div class="note">申込の内容は「新入会員予定者リスト（令和9年度）」に月ごとのシートで入ります。リストを見られるのは関係者だけです。人数は「状況」が「辞退」の人を除いて数えています。</div>
@@ -643,7 +644,7 @@ $main.addEventListener("click",e=>{
   if(t.dataset.reg) return show({v:"doc",r:t.dataset.reg,a:t.dataset.art||""},true);
 });
 document.getElementById("nav-home").onclick=()=>show({v:"home"},true);
-document.addEventListener("click",e=>{const g=e.target.closest("[data-gianq]");if(g){gQ=g.dataset.gianq;gYear="";gCom="";return show({v:"cat",c:"gian"},true);}const b=e.target.closest("[data-query]");if(b){catFilter="";show({v:"search",q:b.dataset.query},true);}});
+document.addEventListener("click",e=>{const nf=e.target.closest("[data-nyuform]");if(nf){if(!(view.v==="cat"&&view.c==="nyukai"))show({v:"cat",c:"nyukai"},true);const h=document.getElementById("nyu-form-head");if(h)h.scrollIntoView({block:"start",behavior:"smooth"});return;}const g=e.target.closest("[data-gianq]");if(g){gQ=g.dataset.gianq;gYear="";gCom="";return show({v:"cat",c:"gian"},true);}const b=e.target.closest("[data-query]");if(b){catFilter="";show({v:"search",q:b.dataset.query},true);}});
 menu.onclick=()=>{document.body.classList.toggle("menu-open");syncSidebar();if(!sidebar.inert)sidebar.querySelector("button").focus({preventScroll:true});};
 document.getElementById("scrim").onclick=()=>{document.body.classList.remove("menu-open");syncSidebar();menu.focus({preventScroll:true});};
 mobile.addEventListener("change",syncSidebar);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){document.body.classList.remove("menu-open");syncSidebar();menu.focus({preventScroll:true});}});

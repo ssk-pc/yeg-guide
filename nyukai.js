@@ -2,7 +2,7 @@
 window.NYUKAI = {
   "updated": "2026-12-17",
   "fiscal": "令和9年度",
-  "formUrl": "",
+  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd2q4GnhOP8UOm5wCf4jo1iRez7EpCJcNrDNHW5Cs3teKG8gQ/viewform",
   "counterUrl": "",
   "thisMonth": 0,
   "total": 0,
