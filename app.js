@@ -162,7 +162,11 @@ function schRow(it, flags){
 }
 const TYPEL={doc:"Word",gdoc:"ドキュメント",sheet:"Excel",gsheet:"スプレッドシート",pdf:"PDF",img:"画像",slide:"スライド"};
 const daysAgo = d => d ? Math.floor((today - pd(d))/86400000) : 9999;
-const fileRow = f => `<div class="row"><a class="frow" href="${esc(f.url)}" target="_blank" rel="noopener"><div class="n">${daysAgo(f.modified)<=7?'<span class="nextlabel">新 </span>':""}${esc(f.name)}</div><div class="meta">${esc(TYPEL[f.type]||"")}${f.modified?"・"+esc(f.modified.replace(/-/g,"/"))+" 更新":""}</div></a>${f.doc&&regById[f.doc]?`<button class="ref" style="margin:0 14px 10px" data-reg="${esc(f.doc)}">要約を見る</button>`:""}</div>`;
+// 元ファイルは閲覧専用ビューアで開く（ダウンロード・編集ボタンを出さない）
+const fileIdOf = u => (String(u||"").match(/\/d\/([\w-]{20,})/)||[])[1]||"";
+function previewUrl(u,type){ const id=fileIdOf(u); if(!id) return ""; if(type==="gdoc"||/docs\.google\.com\/document/.test(u)) return `https://docs.google.com/document/d/${id}/preview`; if(type==="gsheet"||/docs\.google\.com\/spreadsheets/.test(u)) return `https://docs.google.com/spreadsheets/d/${id}/preview`; if(/docs\.google\.com\/presentation/.test(u)) return `https://docs.google.com/presentation/d/${id}/preview`; return `https://drive.google.com/file/d/${id}/preview`; }
+const viewAttr = (u,type,name) => { const pv=previewUrl(u,type); return pv?`data-viewu="${esc(pv)}" data-viewn="${esc(name)}"`:""; };
+const fileRow = f => `<div class="row">${previewUrl(f.url,f.type)?`<button class="frow" ${viewAttr(f.url,f.type,f.name)}>`:`<div class="frow">`}<div class="n">${daysAgo(f.modified)<=7?'<span class="nextlabel">新 </span>':""}${esc(f.name)}</div><div class="meta">${esc(TYPEL[f.type]||"")}${f.modified?"・"+esc(f.modified.replace(/-/g,"/"))+" 更新":""}</div>${previewUrl(f.url,f.type)?"</button>":"</div>"}${f.doc&&regById[f.doc]?`<button class="ref" style="margin:0 14px 10px" data-reg="${esc(f.doc)}">要約を見る</button>`:""}</div>`;
 const nextItems = (list,k) => list.filter(it=>it.date.split("-").length===3 && !isPast(it.date)).slice(0,k);
 
 // ---------- 画面 ----------
@@ -247,7 +251,7 @@ function renderMinutes(){
   $main.innerHTML=`<h1 class="lead">議事録</h1><p class="sub">会議で決まったことを、新しい順に並べています。要点の要約です。正式な記録は原本をご確認ください。</p>
     ${kinds.length>1?`<div class="chips">${["",...kinds].map(k=>`<button class="chip" data-minkind="${esc(k)}" aria-pressed="${k===minKind}">${k?esc(k):"すべて"}</button>`).join("")}</div>`:""}
     <div class="mlist">${list.map((x,i)=>minuteCard(x,{max:i===0?6:4})).join("")||'<p class="empty">まだ議事録はありません。</p>'}</div>
-    <div class="note">新しい議事録は、Googleドライブの議事録フォルダに入ると1日3回の確認で自動的に追加されます。掲載から2週間は「NEW」が付きます。${folder?` <a href="${esc(folder.url)}" target="_blank" rel="noopener">議事録フォルダを開く</a>`:""}</div>`;
+    <div class="note">新しい議事録は、Googleドライブの議事録フォルダに入ると1日3回の確認で自動的に追加されます。掲載から2週間は「NEW」が付きます。</div>`;
 }
 
 
@@ -439,11 +443,11 @@ function renderFiles(){
   const list=FILES.filter(f=>!q||norm(f.name+f.folder).includes(q));
   const recent=[...FILES].filter(f=>daysAgo(f.modified)<=14).sort((a,b)=>b.modified.localeCompare(a.modified));
   const folders=[...new Set(list.map(f=>f.folder))];
-  $main.innerHTML=`<h1 class="lead">ファイル</h1><p class="sub">共有フォルダ内のファイルと、会議次第から参照されている資料です。開くにはGoogleドライブの閲覧権限が必要です。</p>
+  $main.innerHTML=`<h1 class="lead">ファイル</h1><p class="sub">共有フォルダ内のファイルと、会議次第から参照されている資料です。タップするとこのサイトの中で閲覧専用で開きます。</p>
     <p><input id="fq" type="search" placeholder="ファイル名で絞り込み" value="${esc(fileQ)}" style="width:100%;font-size:16px;padding:12px 14px;border:1px solid #cdd9e8;border-radius:10px;background:var(--surface);color:var(--text)"></p>
     ${!q&&recent.length?`<h2>最近2週間の更新</h2><div class="list">${recent.map(fileRow).join("")}</div>`:""}
     ${folders.map(fd=>`<h2>${esc(fd)}</h2><div class="list">${list.filter(f=>f.folder===fd).map(fileRow).join("")}</div>`).join("")}
-    <p class="sub" style="margin-top:14px"><a href="${esc(window.FILES_ROOT||"#")}" target="_blank" rel="noopener">共有フォルダをGoogleドライブで開く</a>　データ更新日：${esc(window.DATA_UPDATED||"")}</p>`;
+    <p class="sub" style="margin-top:14px">ファイルは閲覧専用で表示します（ダウンロード・印刷・編集はできません）。　データ更新日：${esc(window.DATA_UPDATED||"")}</p>`;
   const fq=document.getElementById("fq"); fq.oninput=()=>{ fileQ=fq.value; const pos=fq.selectionStart; renderFiles(); const n=document.getElementById("fq"); n.focus(); n.setSelectionRange(pos,pos); };
 }
 function renderDocs(){
@@ -517,7 +521,7 @@ function renderDoc(rid,ano){
   $main.innerHTML=`<div class="doc"><button class="back" id="back">${isMin?"議事録の一覧に戻る":"一覧に戻る"}</button>
     <h1 class="doc-title">${esc(r.title)}</h1><div class="rev">${esc(r.group)}　${esc(r.revised)}</div>
     ${r.notes?`<div class="note">${esc(r.notes)}</div>`:""}
-    ${FILES.filter(f=>f.doc===r.id).map(f=>`<a class="ref" style="display:inline-block;margin:0 6px 6px 0;text-decoration:none" href="${esc(f.url)}" target="_blank" rel="noopener">原本：${esc(f.name)}</a>`).join("")}
+    ${FILES.filter(f=>f.doc===r.id&&previewUrl(f.url,f.type)).map(f=>`<button class="ref" style="display:inline-block;margin:0 6px 6px 0" ${viewAttr(f.url,f.type,f.name)}>原本を見る：${esc(f.name)}</button>`).join("")}
     <p><button class="chip" id="openall">${isMin?"すべて閉じる":"すべて開く"}</button></p>
     <div class="list">${r.articles.map(a=>`<div class="row art${a.no===ano||isMin?" open":""}" id="a-${esc(a.no)}"><button data-toggle aria-expanded="false"><div class="q">${esc(a.no)}　${esc(a.title||"")}</div></button>
       <div class="more">${a.table?`<div class="tbl"><table><thead><tr>${a.table.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${a.table.rows.map(row=>`<tr>${row.map(c=>`<td>${hl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
@@ -544,9 +548,9 @@ function gCard(e,raw){
   return `<article class="gcard"><div class="gcard-tags"><span class="tag">${esc(e.y)}</span><span class="tag m">${esc(e.com)}</span></div>
     <h3>${hl(e.title)}</h3>${kv.length?`<dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${hl(v)}</dd>`).join("")}</dl>`:""}
     <p class="gsum">${hl(e.sum)}</p>
-    <div class="d-links">${e.plan?`<a class="btn-line" href="${gUrl(e.plan)}" target="_blank" rel="noopener">${ICONS.docs}${/総会/.test(e.com)?"総会資料":"事業計画書"}を開く</a>`:""}${e.report?`<a class="btn-line" href="${gUrl(e.report)}" target="_blank" rel="noopener">${ICONS.docs}${/総会/.test(e.com)?"議事録":"報告書"}を開く</a>`:""}${e.folder?`<a class="btn-line" href="${gFolder(e.folder)}" target="_blank" rel="noopener">${ICONS.files}フォルダ</a>`:""}</div></article>`;
+    <div class="d-links">${e.plan?`<button class="btn-line" ${viewAttr(gUrl(e.plan),"",e.title)}>${ICONS.docs}${/総会/.test(e.com)?"総会資料":"事業計画書"}を見る</button>`:""}${e.report?`<button class="btn-line" ${viewAttr(gUrl(e.report),"",e.title+"（"+(/総会/.test(e.com)?"議事録":"報告書")+"）")}>${ICONS.docs}${/総会/.test(e.com)?"議事録":"報告書"}を見る</button>`:""}</div></article>`;
 }
-const gFileRow = (f,raw) => `<div class="row"><a class="frow" href="${gUrl(f.id)}" target="_blank" rel="noopener"><div class="n">${raw?highlight(f.n,queryTerms(raw)):esc(f.n)}</div><div class="meta">${esc(f.y)}・${esc(f.p)}・${esc(gKind[f.k]||"")}</div></a></div>`;
+const gFileRow = (f,raw) => `<div class="row"><button class="frow" ${viewAttr(gUrl(f.id),"",f.n)}><div class="n">${raw?highlight(f.n,queryTerms(raw)):esc(f.n)}</div><div class="meta">${esc(f.y)}・${esc(f.p)}・${esc(gKind[f.k]||"")}</div></button></div>`;
 let gQ="", gYear="", gCom="", gMore=60;
 function renderGian(){
   document.title="過去議案 - 豊橋YEG 会員ガイド";
@@ -562,7 +566,7 @@ function renderGian(){
     <p><select id="gcom" aria-label="委員会で絞り込み"><option value="">すべての委員会・会議</option>${coms.map(c=>`<option ${c===gCom?"selected":""}>${esc(c)}</option>`).join("")}</select></p>
     <h2>事業（${evs.length}件）</h2>${evs.length?`<div class="glist">${evs.map(e=>gCard(e,gQ)).join("")}</div>`:`<p class="empty">要約のある事業には見つかりませんでした。下のファイル名の結果もご覧ください。</p>`}
     ${(gQ||gYear||gCom)?`<h2>ファイル名から（${fl.length}件）</h2>${fl.length?`<div class="list">${fl.slice(0,gMore).map(f=>gFileRow(f,gQ)).join("")}</div>${fl.length>gMore?`<p><button class="btn-line" id="gmore">もっと見る（残り${fl.length-gMore}件）</button></p>`:""}`:`<p class="empty">見つかりませんでした。</p>`}`:`<p class="sub" style="margin-top:20px">言葉を入れるか年度を選ぶと、過去議案フォルダのファイル（${GIAN.files.length}件）もファイル名で探せます。</p>`}
-    <div class="note">${esc(GIAN.note||"")} <a href="${esc(GIAN.folder||"#")}" target="_blank" rel="noopener">過去議案フォルダを開く</a>（更新：${esc(GIAN.updated||"")}）</div>`;
+    <div class="note">${esc(GIAN.note||"")} ファイルは閲覧専用で表示します（ダウンロード・印刷・編集はできません）。（更新：${esc(GIAN.updated||"")}）</div>`;
   const gq=document.getElementById("gq");
   gq.oninput=()=>{ gQ=gq.value; gMore=60; const pos=gq.selectionStart; renderGian(); const n=document.getElementById("gq"); n.focus(); n.setSelectionRange(pos,pos); };
   document.getElementById("gcom").onchange=e=>{ gCom=e.target.value; gMore=60; renderGian(); };
@@ -609,11 +613,22 @@ function refreshNyukaiLive(){
   }).catch(()=>{});
 }
 
+// ---------- 閲覧専用ビューア ----------
+function renderViewer(s){
+  setTabs(s.from||""); document.title=s.n+" - 豊橋YEG 会員ガイド";
+  document.getElementById("current-page").textContent="閲覧（ダウンロード不可）";
+  $main.innerHTML=`<div class="doc"><button class="back" id="back">戻る</button>
+    <h1 class="doc-title">${esc(s.n)}</h1>
+    <div class="note">閲覧専用です。このサイトからはダウンロード・印刷・編集はできません。表示されない場合は、ファイルの共有設定で閲覧できない可能性があります。</div>
+    <div class="viewer"><iframe src="${esc(s.u)}" title="${esc(s.n)}" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div></div>`;
+  document.getElementById("back").onclick=goBack; window.scrollTo(0,0);
+}
 function show(s,push){
   if(push) stack.push(s); view=s; pdfToken++;
   if(s.v==="doc"&&MAN_BY_DOC[s.r]){ view=s={v:"manual",m:MAN_BY_DOC[s.r],c:s.a||""}; if(push) stack[stack.length-1]=s; }
   if(s.v==="manual"){ lastQ=""; $q.value=""; return renderManual(s.m,s.c); }
   if(s.v==="doc") return renderDoc(s.r,s.a);
+  if(s.v==="view") return renderViewer(s);
   if(s.v==="pdf"){ lastQ=""; $q.value=""; return renderPdf(s.f,s.l); }
   window.scrollTo(0,0);
   if(s.v==="search"){ $q.value=s.q; lastQ=s.q; return renderResults(s.q); }
@@ -644,7 +659,7 @@ $main.addEventListener("click",e=>{
   if(t.dataset.reg) return show({v:"doc",r:t.dataset.reg,a:t.dataset.art||""},true);
 });
 document.getElementById("nav-home").onclick=()=>show({v:"home"},true);
-document.addEventListener("click",e=>{const nf=e.target.closest("[data-nyuform]");if(nf){if(!(view.v==="cat"&&view.c==="nyukai"))show({v:"cat",c:"nyukai"},true);const h=document.getElementById("nyu-form-head");if(h)h.scrollIntoView({block:"start",behavior:"smooth"});return;}const g=e.target.closest("[data-gianq]");if(g){gQ=g.dataset.gianq;gYear="";gCom="";return show({v:"cat",c:"gian"},true);}const b=e.target.closest("[data-query]");if(b){catFilter="";show({v:"search",q:b.dataset.query},true);}});
+document.addEventListener("click",e=>{const vw=e.target.closest("[data-viewu]");if(vw){e.preventDefault();return show({v:"view",u:vw.dataset.viewu,n:vw.dataset.viewn||"ファイル",from:view.v==="cat"?view.c:(view.from||"")},true);}const nf=e.target.closest("[data-nyuform]");if(nf){if(!(view.v==="cat"&&view.c==="nyukai"))show({v:"cat",c:"nyukai"},true);const h=document.getElementById("nyu-form-head");if(h)h.scrollIntoView({block:"start",behavior:"smooth"});return;}const g=e.target.closest("[data-gianq]");if(g){gQ=g.dataset.gianq;gYear="";gCom="";return show({v:"cat",c:"gian"},true);}const b=e.target.closest("[data-query]");if(b){catFilter="";show({v:"search",q:b.dataset.query},true);}});
 menu.onclick=()=>{document.body.classList.toggle("menu-open");syncSidebar();if(!sidebar.inert)sidebar.querySelector("button").focus({preventScroll:true});};
 document.getElementById("scrim").onclick=()=>{document.body.classList.remove("menu-open");syncSidebar();menu.focus({preventScroll:true});};
 mobile.addEventListener("change",syncSidebar);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){document.body.classList.remove("menu-open");syncSidebar();menu.focus({preventScroll:true});}});
