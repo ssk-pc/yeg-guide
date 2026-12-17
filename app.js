@@ -24,8 +24,11 @@ const ICONS={
   clock: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/>'),
   ext: sv('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'),
   pdf: sv('<path d="M6 3h9l5 5v13H6Z"/><path d="M14 3v6h6"/><path d="M9 16h6"/>'),
-  arrow: sv('<path d="M5 12h14m-6-6 6 6-6 6"/>')
+  arrow: sv('<path d="M5 12h14m-6-6 6 6-6 6"/>'),
+  gian: sv('<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/>'),
+  nyukai: sv('<circle cx="10" cy="8" r="4"/><path d="M3 21v-1a7 7 0 0 1 11-5.7"/><path d="M19 14v6m-3-3h6"/>')
 };
+const GIAN = window.GIAN||{events:[],files:[]}, NYU = window.NYUKAI||{};
 const regById = Object.fromEntries(REGS.map(r=>[r.id,r]));
 const $main = document.getElementById("main"), $q = document.getElementById("q"), $tabs = document.getElementById("tabs");
 
@@ -33,6 +36,8 @@ const CATS = [
   {id:"schedule", name:"予定", desc:"会議日程・上程期限・事業・大会"},
   {id:"gijiroku", name:"議事録", desc:"会議ごとの決定事項・報告・次回までの対応"},
   {id:"keikaku", name:"計画書", desc:"事業計画書の使い方：つくる→上程→会議後→事業後"},
+  {id:"gian", name:"過去議案", desc:"過去の事業・議案をキーワードで探す（令和4〜8年度）"},
+  {id:"nyukai", name:"入会申込", desc:"オンライン申込フォームと、今月・累計の申込人数"},
   {id:"money", name:"お金", desc:"会費・入会金・交際費・予算・補助金"},
   {id:"meeting", name:"会議・上程", desc:"役員会・正副会長会議・議案の出し方"},
   {id:"drive", name:"Googleドライブ", desc:"フォルダの場所・提出・名前の付け方を画面つきで"},
@@ -162,9 +167,9 @@ const nextItems = (list,k) => list.filter(it=>it.date.split("-").length===3 && !
 
 // ---------- 画面 ----------
 let view = {v:"home"}; const stack=[];
-const metaCount = c => c.id==="schedule"?SCHITEMS.length:c.id==="docs"?REGS.length:c.id==="files"?FILES.length:c.id==="keikaku"?KFAQS.length:c.id==="gijiroku"?MINUTES.length:FAQS.filter(f=>f.cat===c.id).length;
+const metaCount = c => c.id==="gian"?GIAN.events.length:c.id==="nyukai"?(NYU.total||0):c.id==="schedule"?SCHITEMS.length:c.id==="docs"?REGS.length:c.id==="files"?FILES.length:c.id==="keikaku"?KFAQS.length:c.id==="gijiroku"?MINUTES.length:FAQS.filter(f=>f.cat===c.id).length;
 function setTabs(active){
-  $tabs.innerHTML=CATS.map(c=>`${c.id==="schedule"?'<div class="side-label">分類から探す</div>':c.id==="docs"?'<div class="side-label source-label">元資料を確認</div>':''}<button class="nav-item ${c.id===active?'active':''}" data-cat="${c.id}" aria-current="${c.id===active?'page':'false'}">${ICONS[c.id]}<span>${esc(c.name)}</span><span class="nav-count">${c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new sm">NEW</span>':metaCount(c)}</span></button>`).join("");
+  $tabs.innerHTML=CATS.map(c=>`${c.id==="schedule"?'<div class="side-label">分類から探す</div>':c.id==="docs"?'<div class="side-label source-label">元資料を確認</div>':''}<button class="nav-item ${c.id===active?'active':''}" data-cat="${c.id}" aria-current="${c.id===active?'page':'false'}">${ICONS[c.id]}<span>${esc(c.name)}</span><span class="nav-count">${c.id==="nyukai"?navBubble():c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new sm">NEW</span>':metaCount(c)}</span></button>`).join("");
   document.body.dataset.view=view.v;
   document.getElementById("current-page").textContent=view.v==="home"?"ホーム":view.v==="search"?"検索結果":view.v==="doc"?"資料の詳細":catName(active);
   document.getElementById("nav-home").classList.toggle("active",view.v==="home");
@@ -186,8 +191,9 @@ function renderHome(){
   setTabs("");document.title="豊橋YEG 会員ガイド";
   const nx=nextItems(SCHITEMS,3),topics=CATS.filter(c=>!["schedule","docs","files"].includes(c.id));
   $main.innerHTML=`<div class="home-top"><section class="agenda"><div class="section-head"><h2>${ICONS.schedule}直近の予定</h2><button class="text-button" data-cat="schedule">年間スケジュールを見る</button></div><div class="list agenda-list">${nx.map((it,i)=>schRow(it,{next:i===0})).join("")||'<div class="empty">予定の一覧をご確認ください。</div>'}</div></section>${deadlinePanel()}</div>
+  ${nyukaiBanner()}
   ${MINUTES.length?`<section class="home-minutes"><div class="section-head"><h2>${ICONS.gijiroku}最新の議事録</h2><button class="text-button" data-cat="gijiroku">議事録の一覧を見る</button></div>${minuteCard(MINUTES[0],{max:3})}</section>`:""}
-  <section class="topics"><div class="section-head"><h2>分類から探す</h2><span class="section-caption">目的に合った項目を選んでください</span></div><div class="category-grid">${topics.map(c=>`<button class="category-card ${c.id}" data-cat="${c.id}"><div class="category-card-head"><span class="category-icon">${ICONS[c.id]}</span><span class="category-count">${c.id==="keikaku"?"手順・Q&A":c.id==="drive"?"画面つき":c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new">NEW</span>':metaCount(c)+"件"}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></button>`).join("")}</div></section>
+  <section class="topics"><div class="section-head"><h2>分類から探す</h2><span class="section-caption">目的に合った項目を選んでください</span></div><div class="category-grid">${topics.map(c=>`<button class="category-card ${c.id}" data-cat="${c.id}"><div class="category-card-head"><span class="category-icon">${ICONS[c.id]}</span><span class="category-count">${c.id==="nyukai"?navBubble():c.id==="gian"?GIAN.events.length+"事業":c.id==="keikaku"?"手順・Q&A":c.id==="drive"?"画面つき":c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new">NEW</span>':metaCount(c)+"件"}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></button>`).join("")}</div></section>
   <section class="source-cards"><button class="source-card" data-cat="docs"><span class="source-icon">${ICONS.docs}</span><span><strong>規則・運営資料を読む</strong><small>全${REGS.length}件の資料を、見出しごとに確認</small></span></button><button class="source-card" data-cat="files"><span class="source-icon">${ICONS.files}</span><span><strong>元のファイルを探す</strong><small>Googleドライブの資料・更新状況を確認</small></span></button></section>`;
 }
 function renderCat(id){
@@ -198,6 +204,8 @@ function renderCat(id){
   if(id==="docs") return renderDocs();
   if(id==="files") return renderFiles();
   if(id==="drive") return renderDrive();
+  if(id==="gian") return renderGian();
+  if(id==="nyukai") return renderNyukai();
   const c=CATS.find(x=>x.id===id); document.title=c.name+" - 豊橋YEG 会員ガイド";
   const fs=FAQS.filter(f=>f.cat===id), docs=REGS.filter(r=>r.cat===id);
   $main.innerHTML = `<h1 class="lead">${esc(c.name)}</h1><p class="sub">質問を開いて、説明と根拠を確認。</p>
@@ -474,7 +482,9 @@ function renderResults(raw){
       <div class="count">${arts.length}件</div><div class="list">${arts.map(x=>{ const {reg,art,body}=x.d;
       return `<div class="row hit"><button data-reg="${esc(reg.id)}" data-art="${esc(art.no)}"><div class="meta">${esc(reg.title)}</div><div><b>${esc(art.no)}</b> ${esc(art.title||"")}</div><div class="snip">${highlight(snippet(body,R.Q),R.Q)}</div></button></div>`; }).join("")}</div>`;
   }
+  h+=gianResults(raw);
   if(R.files.length) h+=`<h2>関連ファイル</h2><div class="list">${R.files.map(x=>fileRow(x.d.f)).join("")}</div>`;
+  if(/入会|申込|申し込/.test(raw)) h=nyukaiBanner()+h;
   if(!h) h=`<p class="empty">見つかりませんでした。別の言葉で探すか、メニューの分類から選んでください。定めのない事項は事務局へご確認ください。</p>`;
   $main.innerHTML=`<div class="results-head"><p class="eyebrow">ガイド内を検索</p><h1 class="lead">「${esc(raw)}」の検索結果</h1><p class="sub">答えの要点と、根拠となる資料を確認できます。</p></div>`+h;
 }
@@ -516,6 +526,88 @@ function renderDoc(rid,ano){
   document.getElementById("openall").onclick=e=>{ const all=[...$main.querySelectorAll(".row.art")]; const open=!all.every(x=>x.classList.contains("open")); all.forEach(x=>x.classList.toggle("open",open)); e.target.textContent=open?"すべて閉じる":"すべて開く"; };
   if(ano){ const el=document.getElementById("a-"+ano); if(el) requestAnimationFrame(()=>el.scrollIntoView({block:"center"})); } else window.scrollTo(0,0);
 }
+// ---------- 過去議案 ----------
+const jpDate = s => String(s||"").replace(/(\d{4})-(\d{2})-(\d{2})/g,(m,y,mo,d)=>{ const dt=new Date(+y,+mo-1,+d); return `${+y}年${+mo}月${+d}日(${W[dt.getDay()]})`; });
+const gUrl = id => `https://drive.google.com/file/d/${id}/view`, gFolder = id => `https://drive.google.com/drive/folders/${id}`;
+GIAN.events.forEach(e=>e.idx=norm([e.y,e.com,e.title,e.date,e.place,e.scale,e.sum,e.kw].join(" ")));
+GIAN.files.forEach(f=>f.idx=norm([f.y,f.p,f.n].join(" ")));
+const gComBase = c => String(c||"").replace(/[（(].*$/,"");
+function gTerms(raw){ const Q=queryTerms(raw||""); const t=Q.terms.filter(x=>!/^(過去|議案|過去議案|事業|昔|去年|前年|以前|どんな|あった|やった|ある)$/.test(x)); return {t, extra:Q.extra}; }
+function gMatch(list,raw){
+  const {t,extra}=gTerms(raw); if(!t.length) return list.map(x=>({x,s:0}));
+  return list.map(x=>{ let s=0,all=true; t.forEach(w=>{ if(x.idx.includes(w)) s+=w.length*3; else { const bg=bigrams(w).filter(b=>x.idx.includes(b)).length; if(bg/Math.max(1,w.length-1)>=0.8) s+=w.length; else all=false; } }); extra.forEach(w=>{ if(x.idx.includes(w)) s+=1; }); return {x,s:all?s:0}; }).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+}
+const gKind = {pdf:"PDF",doc:"Word",sheet:"Excel",slide:"スライド",zip:"ZIP（中身は検索対象外）",img:"画像",other:"ファイル"};
+function gCard(e,raw){
+  const Q=raw?queryTerms(raw):null, hl=t=>Q?highlight(t,Q):esc(t);
+  const kv=[["日時",jpDate(e.date)],["場所",e.place],["規模",e.scale]].filter(([,v])=>v);
+  return `<article class="gcard"><div class="gcard-tags"><span class="tag">${esc(e.y)}</span><span class="tag m">${esc(e.com)}</span></div>
+    <h3>${hl(e.title)}</h3>${kv.length?`<dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${hl(v)}</dd>`).join("")}</dl>`:""}
+    <p class="gsum">${hl(e.sum)}</p>
+    <div class="d-links">${e.plan?`<a class="btn-line" href="${gUrl(e.plan)}" target="_blank" rel="noopener">${ICONS.docs}${/総会/.test(e.com)?"総会資料":"事業計画書"}を開く</a>`:""}${e.report?`<a class="btn-line" href="${gUrl(e.report)}" target="_blank" rel="noopener">${ICONS.docs}${/総会/.test(e.com)?"議事録":"報告書"}を開く</a>`:""}${e.folder?`<a class="btn-line" href="${gFolder(e.folder)}" target="_blank" rel="noopener">${ICONS.files}フォルダ</a>`:""}</div></article>`;
+}
+const gFileRow = (f,raw) => `<div class="row"><a class="frow" href="${gUrl(f.id)}" target="_blank" rel="noopener"><div class="n">${raw?highlight(f.n,queryTerms(raw)):esc(f.n)}</div><div class="meta">${esc(f.y)}・${esc(f.p)}・${esc(gKind[f.k]||"")}</div></a></div>`;
+let gQ="", gYear="", gCom="", gMore=60;
+function renderGian(){
+  document.title="過去議案 - 豊橋YEG 会員ガイド";
+  const years=[...new Set(GIAN.events.map(e=>e.y).concat(GIAN.files.map(f=>f.y)))].sort();
+  const coms=[...new Set(GIAN.events.map(e=>gComBase(e.com)))];
+  const ok=x=>(!gYear||x.y===gYear)&&(!gCom||gComBase(x.com||"")===gCom||(x.p||"").includes(gCom));
+  const ev=gMatch(GIAN.events.filter(ok),gQ).map(r=>r.x);
+  const evs=gQ?ev:ev.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const fl=(gQ||gYear||gCom)?gMatch(GIAN.files.filter(ok),gQ).map(r=>r.x):[];
+  $main.innerHTML=`<h1 class="lead">過去議案</h1><p class="sub">過去の事業計画書・報告書・総会資料から、どんな事業があったかを探せます。言葉を入れると、事業の要約とファイル名の両方から探します。</p>
+    <div class="gsearch">${ICONS.search}<input id="gq" type="search" placeholder="例：豊橋まつり、お札撒き、新年会、国際、小学校、補助金" value="${esc(gQ)}" aria-label="過去議案を検索"></div>
+    <div class="chips">${["",...years].map(y=>`<button class="chip" data-gyear="${esc(y)}" aria-pressed="${y===gYear}">${y?esc(y):"全年度"}</button>`).join("")}</div>
+    <p><select id="gcom" aria-label="委員会で絞り込み"><option value="">すべての委員会・会議</option>${coms.map(c=>`<option ${c===gCom?"selected":""}>${esc(c)}</option>`).join("")}</select></p>
+    <h2>事業（${evs.length}件）</h2>${evs.length?`<div class="glist">${evs.map(e=>gCard(e,gQ)).join("")}</div>`:`<p class="empty">要約のある事業には見つかりませんでした。下のファイル名の結果もご覧ください。</p>`}
+    ${(gQ||gYear||gCom)?`<h2>ファイル名から（${fl.length}件）</h2>${fl.length?`<div class="list">${fl.slice(0,gMore).map(f=>gFileRow(f,gQ)).join("")}</div>${fl.length>gMore?`<p><button class="btn-line" id="gmore">もっと見る（残り${fl.length-gMore}件）</button></p>`:""}`:`<p class="empty">見つかりませんでした。</p>`}`:`<p class="sub" style="margin-top:20px">言葉を入れるか年度を選ぶと、過去議案フォルダのファイル（${GIAN.files.length}件）もファイル名で探せます。</p>`}
+    <div class="note">${esc(GIAN.note||"")} <a href="${esc(GIAN.folder||"#")}" target="_blank" rel="noopener">過去議案フォルダを開く</a>（更新：${esc(GIAN.updated||"")}）</div>`;
+  const gq=document.getElementById("gq");
+  gq.oninput=()=>{ gQ=gq.value; gMore=60; const pos=gq.selectionStart; renderGian(); const n=document.getElementById("gq"); n.focus(); n.setSelectionRange(pos,pos); };
+  document.getElementById("gcom").onchange=e=>{ gCom=e.target.value; gMore=60; renderGian(); };
+  $main.querySelectorAll("[data-gyear]").forEach(b=>b.onclick=()=>{ gYear=b.dataset.gyear; gMore=60; renderGian(); });
+  const mb=document.getElementById("gmore"); if(mb) mb.onclick=()=>{ gMore+=100; renderGian(); };
+}
+function gianResults(raw){
+  const want=/過去|議案|去年|昨年|前年|以前|昔|これまで|令和[4-8]/.test(raw);
+  const ev=gMatch(GIAN.events,raw).slice(0,want?5:3).map(r=>r.x);
+  const fl=want?gMatch(GIAN.files,raw).slice(0,6).map(r=>r.x):[];
+  if(!ev.length&&!fl.length) return "";
+  return `<h2>過去の事業（過去議案）</h2>${ev.length?`<div class="glist">${ev.map(e=>gCard(e,raw)).join("")}</div>`:""}${fl.length?`<div class="list" style="margin-top:12px">${fl.map(f=>gFileRow(f,raw)).join("")}</div>`:""}<p><button class="text-button" data-gianq="${esc(raw)}">過去議案で「${esc(raw)}」をさらに探す</button></p>`;
+}
+
+// ---------- 入会申込 ----------
+const nyuDate = () => String(NYU.updated||"").replace(/-/g,"/");
+const navBubble = () => `<span class="nbubble${(NYU.thisMonth||0)>0?" on":""}" title="今月の入会申込 ${NYU.thisMonth||0}名／累計 ${NYU.total||0}名">${(NYU.thisMonth||0)>0?"+"+NYU.thisMonth:(NYU.total||0)}</span>`;
+function nyukaiBanner(){
+  const tm=NYU.thisMonth||0, tot=NYU.total||0, now=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric"}).format(new Date());
+  return `<section class="nyu-banner" aria-label="新規入会申込の人数">
+    <div class="nyu-bubble"><span class="nyu-k">${esc(now)}の新規入会申込</span><span class="nyu-n"><b>${tm}</b>名</span>${tm>0?'<span class="nyu-wow">ありがとうございます！</span>':""}</div>
+    <div class="nyu-side"><div class="nyu-total">${esc(NYU.fiscal||"")}の累計 <b>${tot}</b>名${NYU.joined?`<small>（うち入会済み ${NYU.joined}名）</small>`:""}</div><div class="nyu-upd">${nyuDate()?nyuDate()+" 時点・":""}1日3回自動で更新</div>
+    <div class="nyu-actions">${NYU.formUrl?`<a class="primary-button" href="${esc(NYU.formUrl)}" target="_blank" rel="noopener">${ICONS.nyukai}入会申込フォーム</a>`:`<span class="nyu-wait">申込フォームは準備中です</span>`}${view.v!=="cat"||view.c!=="nyukai"?`<button class="btn-line" data-cat="nyukai">入会の流れ</button>`:""}</div></div></section>`;
+}
+function renderNyukai(){
+  document.title="入会申込 - 豊橋YEG 会員ガイド";
+  const ms=(NYU.months||[]).slice(-12), max=Math.max(1,...ms.map(m=>m.n||0));
+  const fs=FAQS.filter(f=>f.cat==="member"&&/入会|推薦|新入/.test(f.q+f.k));
+  $main.innerHTML=`<h1 class="lead">入会申込</h1><p class="sub">入会を希望する方に、申込フォームのURLを送ってください。申込の人数は下の吹き出しに出ます（名前などの個人情報はこのサイトには出ません）。</p>
+    ${nyukaiBanner()}
+    ${ms.length?`<h2>月ごとの申込数</h2><div class="list nyu-months">${ms.map(m=>`<div class="nyu-m"><span>${esc(m.ym.replace("-","年"))}月</span><span class="nyu-bar"><i style="width:${Math.round((m.n||0)/max*100)}%"></i></span><b>${m.n||0}名</b></div>`).join("")}</div>`:""}
+    <h2>入会の流れ</h2><ol class="d-steps"><li>青年部の現会員2名に推薦人になってもらう</li><li>当年度の役員から本会の説明を受ける（説明実施日をフォームに入力）</li><li>入会申込フォームに入力して送信（空欄は「なし」と入力）</li><li>入会者と事業所の代表者が異なる場合は、代表者の承認（記名押印）を別途もらう</li><li>役員会で承認されると入会</li></ol>
+    <div class="note">申込の内容は「新入会員予定者リスト（令和9年度）」に月ごとのシートで入ります。リストを見られるのは関係者だけです。人数は「状況」が「辞退」の人を除いて数えています。</div>
+    ${fs.length?`<h2>入会についてのQ&A</h2><div class="list">${fs.map(f=>faqRow(f)).join("")}</div>`:""}`;
+}
+function refreshNyukaiLive(){
+  if(!NYU.counterUrl||!window.fetch) return;
+  const ctl=window.AbortController?new AbortController():null; const tm=setTimeout(()=>ctl&&ctl.abort(),6000);
+  fetch(NYU.counterUrl,{signal:ctl?ctl.signal:undefined}).then(r=>r.json()).then(d=>{ clearTimeout(tm);
+    if(typeof d.total!=="number") return;
+    Object.assign(NYU,{thisMonth:d.thisMonth||0,total:d.total,joined:d.joined||0,months:Array.isArray(d.months)?d.months:NYU.months,updated:(d.updated||"").slice(0,10)||NYU.updated});
+    if(view.v==="home"||(view.v==="cat"&&view.c==="nyukai")) show(view,false); else setTabs(view.v==="cat"?view.c:"");
+  }).catch(()=>{});
+}
+
 function show(s,push){
   if(push) stack.push(s); view=s; pdfToken++;
   if(s.v==="doc"&&MAN_BY_DOC[s.r]){ view=s={v:"manual",m:MAN_BY_DOC[s.r],c:s.a||""}; if(push) stack[stack.length-1]=s; }
@@ -551,7 +643,7 @@ $main.addEventListener("click",e=>{
   if(t.dataset.reg) return show({v:"doc",r:t.dataset.reg,a:t.dataset.art||""},true);
 });
 document.getElementById("nav-home").onclick=()=>show({v:"home"},true);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-query]");if(b){catFilter="";show({v:"search",q:b.dataset.query},true);}});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gianq]");if(g){gQ=g.dataset.gianq;gYear="";gCom="";return show({v:"cat",c:"gian"},true);}const b=e.target.closest("[data-query]");if(b){catFilter="";show({v:"search",q:b.dataset.query},true);}});
 menu.onclick=()=>{document.body.classList.toggle("menu-open");syncSidebar();if(!sidebar.inert)sidebar.querySelector("button").focus({preventScroll:true});};
 document.getElementById("scrim").onclick=()=>{document.body.classList.remove("menu-open");syncSidebar();menu.focus({preventScroll:true});};
 mobile.addEventListener("change",syncSidebar);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){document.body.classList.remove("menu-open");syncSidebar();menu.focus({preventScroll:true});}});
@@ -562,4 +654,5 @@ const clear=document.getElementById("clear-search");$q.addEventListener("input",
 const dateLabel=(window.DATA_UPDATED||"").replaceAll("-",".");document.getElementById("updated").textContent="収録データ更新 "+dateLabel;document.getElementById("footer-update").textContent="収録資料 "+REGS.length+"件 ／ Q&A "+FAQS.length+"件 ／ 更新 "+dateLabel;
 new MutationObserver(()=>{document.querySelectorAll(".row.open>button[data-toggle]").forEach(b=>b.setAttribute("aria-expanded","true"));clear.hidden=!$q.value;}).observe($main,{childList:true});
 show({v:"home"},true);
+refreshNyukaiLive();
 }

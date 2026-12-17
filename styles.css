@@ -103,3 +103,21 @@ figure.shot a{display:block}
 @media(max-width:780px){.d-card{padding:16px}.d-card>h2{font-size:17px}}
 .d-table td:first-child{font-weight:650}
 @media(max-width:780px){.d-table thead{display:none}.d-table,.d-table tbody,.d-table tr,.d-table td{display:block;width:100%;min-width:0}.d-table tr{border-top:1px solid var(--line);padding:10px 2px}.d-table tr:first-child{border-top:0}.d-table td{border:0;padding:2px 4px;font-size:15px}.d-table td:first-child{font-size:16px}.d-table td+td::before{content:attr(data-label) "：";color:#7c8a9b;font-size:13px}}
+/* 過去議案 */
+.gian .category-icon{background:#f3efe6;color:#8a6a2c}.nyukai .category-icon{background:#fdeee8;color:#c2502c}
+.gsearch{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cdd9e8;border-radius:12px;padding:4px 14px}.gsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #245fba12}.gsearch svg{color:#6a7f99}.gsearch input{flex:1;min-width:0;border:0;outline:0;padding:12px 2px;font-size:16px;background:transparent;color:var(--text)}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}.gcard-tags .tag{margin-top:0}.gcard h3{font-size:17px;line-height:1.6;margin:8px 0 6px}.gcard .kv{grid-template-columns:3.5em minmax(0,1fr);margin:6px 0 8px}.gsum{font-size:15px;line-height:1.85;color:#3d536b;margin:0}
+.gcard .d-links{margin-top:12px}
+/* 入会申込の吹き出し */
+.nbubble{display:inline-block;min-width:24px;text-align:center;font-size:12px;font-weight:700;line-height:1.6;padding:0 7px;border-radius:10px;background:#eef1f5;color:#6b7a8c;position:relative}
+.nbubble.on{background:#d94f2b;color:#fff}.nbubble.on::after{content:"";position:absolute;left:-4px;top:50%;margin-top:-4px;border:4px solid transparent;border-right-color:#d94f2b;border-left:0}
+.nyu-banner{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #f0d6c9;border-radius:14px;padding:20px 22px;margin:0 0 30px}
+.nyu-bubble{position:relative;background:#fff4ee;border:2px solid #e88a64;border-radius:18px;padding:12px 18px 10px;text-align:center}
+.nyu-bubble::after{content:"";position:absolute;right:-13px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:13px solid #e88a64;border-right:0}
+.nyu-bubble::before{content:"";position:absolute;right:-9px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid #fff4ee;border-right:0;z-index:1}
+.nyu-k{display:block;font-size:13px;font-weight:650;color:#a4482a}.nyu-n{display:block;font-size:15px;color:#7a3b25;font-weight:650}.nyu-n b{font-size:42px;line-height:1.2;margin-right:3px;font-variant-numeric:tabular-nums;color:#c2502c}.nyu-wow{display:block;font-size:12px;color:#a4482a}
+.nyu-total{font-size:16px;font-weight:600}.nyu-total b{font-size:24px;margin:0 3px;font-variant-numeric:tabular-nums}.nyu-total small{font-size:13px;color:var(--muted);margin-left:6px;font-weight:500}.nyu-upd{font-size:12px;color:#8190a3;margin:2px 0 12px}
+.nyu-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nyu-actions .primary-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.nyu-actions svg{width:18px;height:18px}.nyu-wait{font-size:14px;color:var(--muted);background:#f3f5f8;border-radius:7px;padding:9px 14px}
+.nyu-months{padding:8px 0}.nyu-m{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center;padding:8px 20px;font-size:15px}.nyu-bar{height:12px;background:#f1f3f7;border-radius:6px;overflow:hidden}.nyu-bar i{display:block;height:100%;background:#e88a64;border-radius:6px}.nyu-m b{text-align:right}
+@media(max-width:780px){.nyu-banner{grid-template-columns:1fr;gap:20px;padding:18px}.nyu-bubble::after{right:auto;left:50%;top:auto;bottom:-13px;margin:0 0 0 -9px;border:9px solid transparent;border-top:13px solid #e88a64;border-bottom:0}.nyu-bubble::before{right:auto;left:50%;top:auto;bottom:-9px;margin:0 0 0 -7px;border:7px solid transparent;border-top:10px solid #fff4ee;border-bottom:0}.gcard{padding:16px}.nyu-m{padding:8px 14px}}
