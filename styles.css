@@ -125,3 +125,4 @@ figure.shot a{display:block}
 @media(max-width:780px){.nyu-form iframe{height:1900px}}
 button.frow{width:100%;text-align:left;background:none;border:0;cursor:pointer}
 .viewer{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.viewer iframe{display:block;width:100%;height:78vh;min-height:520px;border:0}
+.row>button.ref{display:inline-block;width:auto;min-height:0;padding:6px 11px;line-height:1.6}
