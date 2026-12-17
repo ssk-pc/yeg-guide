@@ -198,7 +198,7 @@ function renderHome(){
   ${nyukaiBanner()}
   ${MINUTES.length?`<section class="home-minutes"><div class="section-head"><h2>${ICONS.gijiroku}最新の議事録</h2><button class="text-button" data-cat="gijiroku">議事録の一覧を見る</button></div>${minuteCard(MINUTES[0],{max:3})}</section>`:""}
   <section class="topics"><div class="section-head"><h2>分類から探す</h2><span class="section-caption">目的に合った項目を選んでください</span></div><div class="category-grid">${topics.map(c=>`<button class="category-card ${c.id}" data-cat="${c.id}"><div class="category-card-head"><span class="category-icon">${ICONS[c.id]}</span><span class="category-count">${c.id==="nyukai"?navBubble():c.id==="gian"?GIAN.events.length+"事業":c.id==="keikaku"?"手順・Q&A":c.id==="drive"?"画面つき":c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new">NEW</span>':metaCount(c)+"件"}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></button>`).join("")}</div></section>
-  <section class="source-cards"><button class="source-card" data-cat="docs"><span class="source-icon">${ICONS.docs}</span><span><strong>規則・運営資料を読む</strong><small>全${REGS.length}件の資料を、見出しごとに確認</small></span></button><button class="source-card" data-cat="files"><span class="source-icon">${ICONS.files}</span><span><strong>元のファイルを探す</strong><small>Googleドライブの資料・更新状況を確認</small></span></button></section>`;
+  <section class="source-cards"><button class="source-card" data-cat="docs"><span class="source-icon">${ICONS.docs}</span><span><strong>規則・運営資料を読む</strong><small>全${REGS.length}件の資料を、見出しごとに確認</small></span></button><button class="source-card" data-cat="files"><span class="source-icon">${ICONS.files}</span><span><strong>元のファイルを探す</strong><small>資料を閲覧専用で確認・更新状況</small></span></button></section>`;
 }
 function renderCat(id){
   setTabs(id);
