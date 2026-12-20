@@ -1,6 +1,6 @@
 // 豊橋商工会議所青年部 規則・内規・運営資料 データ
 // このファイルだけを書き換えれば検索ツールの内容が更新されます。
-window.DATA_UPDATED = "2026-12-20";
+window.DATA_UPDATED = "2026-12-21";
 window.SOURCES = [
  {
   "docId": "shoshin",
@@ -741,7 +741,7 @@ window.FILES = [
  },
  {
   "id": "13VE2CrtLPXLkpeC5nEE4YDnlDeZzzKaHUITDVXFSQqw",
-  "name": "豊橋YEG 会員ガイド 引き継ぎ書",
+  "name": "豊橋YEG 会員ガイド 引き継ぎ書(削除済み)",
   "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-17",
   "doc": "",
@@ -750,12 +750,30 @@ window.FILES = [
  },
  {
   "id": "15yGQcOOwSrhSZPPh-Uo1KA6Etg9QGK8w",
-  "name": "会員ガイド_ひな形一式.zip",
+  "name": "会員ガイド_ひな形一式.zip(削除済み)",
   "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-17",
   "doc": "",
   "type": "",
   "url": "https://drive.google.com/file/d/15yGQcOOwSrhSZPPh-Uo1KA6Etg9QGK8w/view"
+ },
+ {
+  "id": "1Bv7wBt2rOGJIZmmjDUAdgvplpTS9QFP09Nwgq3pxwyQ",
+  "name": "豊橋YEG 会員ガイド 引き継ぎ書",
+  "folder": "執行部/特命理事引継ぎ",
+  "modified": "2026-12-21",
+  "doc": "",
+  "type": "gdoc",
+  "url": "https://docs.google.com/document/d/1Bv7wBt2rOGJIZmmjDUAdgvplpTS9QFP09Nwgq3pxwyQ/edit"
+ },
+ {
+  "id": "1BUyfJjPbAfgQqHTNZ4sTF_L5emjvezfa",
+  "name": "会員ガイド_ひな形一式.zip",
+  "folder": "執行部/特命理事引継ぎ",
+  "modified": "2026-12-21",
+  "doc": "",
+  "type": "",
+  "url": "https://drive.google.com/file/d/1BUyfJjPbAfgQqHTNZ4sTF_L5emjvezfa/view"
  },
  {
   "id": "1FZil63W64yWzYnK-6RTLOSmIST9oIHi8",
