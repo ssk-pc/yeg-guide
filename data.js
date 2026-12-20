@@ -1,6 +1,6 @@
 // 豊橋商工会議所青年部 規則・内規・運営資料 データ
 // このファイルだけを書き換えれば検索ツールの内容が更新されます。
-window.DATA_UPDATED = "2026-12-18";
+window.DATA_UPDATED = "2026-12-20";
 window.SOURCES = [
  {
   "docId": "shoshin",
@@ -301,7 +301,7 @@ window.FILES = [
  {
   "id": "1KAceFshHICoM8IemTOLsHP2m4S7W-H2A",
   "name": "01_豊橋商工会議所青年部規則_20220416改正.docx",
-  "folder": "執行グループ/01_規約・内規",
+  "folder": "執行部/01_規約・内規",
   "modified": "2026-09-05",
   "doc": "kisoku",
   "type": "doc",
@@ -310,7 +310,7 @@ window.FILES = [
  {
   "id": "1xh8OB3lFZ39iZhCQAXxNpFmUSlFdWRwU",
   "name": "03_会費等の賦課及び徴収方法に関する内規_202304改正.docx",
-  "folder": "執行グループ/01_規約・内規",
+  "folder": "執行部/01_規約・内規",
   "modified": "2026-09-05",
   "doc": "kaihi",
   "type": "doc",
@@ -319,7 +319,7 @@ window.FILES = [
  {
   "id": "1zOhzqqk4ag5BzME6pzRZ3TCkDrczPV_9",
   "name": "05_渉外費に関する内規_20240401改正.docx",
-  "folder": "執行グループ/01_規約・内規",
+  "folder": "執行部/01_規約・内規",
   "modified": "2026-12-08",
   "doc": "shogai",
   "type": "doc",
@@ -328,7 +328,7 @@ window.FILES = [
  {
   "id": "1XYML-mu6BX_yQ56G4F14qROT0H0P5aoV",
   "name": "豊橋YEG_35周年から50周年に向けた中長期ビジョン_KGI・KPI.jpg",
-  "folder": "執行グループ/00_会長所信",
+  "folder": "執行部/00_会長所信",
   "modified": "2026-11-05",
   "doc": "vision",
   "type": "img",
@@ -337,7 +337,7 @@ window.FILES = [
  {
   "id": "1joTyCQ99L0_8f4tyxsKd7y_BdcLPeUTo",
   "name": "豊橋YEG_2027年度KPI設定_中間目標・年度末目標.jpg",
-  "folder": "執行グループ/00_会長所信",
+  "folder": "執行部/00_会長所信",
   "modified": "2026-11-05",
   "doc": "kpi2027",
   "type": "img",
@@ -346,7 +346,7 @@ window.FILES = [
  {
   "id": "1tqTPfFmr0g_80pmCAo7lv_UqYaRdFgWs",
   "name": "豊橋YEG_5つの行動指針と委員会の役割・成果.jpg",
-  "folder": "執行グループ/00_会長所信",
+  "folder": "執行部/00_会長所信",
   "modified": "2026-11-05",
   "doc": "shishin",
   "type": "img",
@@ -355,7 +355,7 @@ window.FILES = [
  {
   "id": "1OpKOrSNN5S3jmc1Y-fcy4P3zATJzjkNF",
   "name": "01_令和９年度組織図・役割・基本方針（案）（名称変更版）.xlsx",
-  "folder": "執行グループ/02_組織図・基本方針",
+  "folder": "執行部/02_組織図・基本方針",
   "modified": "2026-11-18",
   "doc": "soshiki",
   "type": "sheet",
@@ -364,7 +364,7 @@ window.FILES = [
  {
   "id": "1ws6pPqVdiqv110xzkGBbrF5W3b_7XA8w",
   "name": "01_令和９年度組織図・役割・基本方針（案）.xlsx(旧版)",
-  "folder": "執行グループ/02_組織図・基本方針",
+  "folder": "執行部/02_組織図・基本方針",
   "modified": "2026-12-14",
   "doc": "soshiki",
   "type": "sheet",
@@ -373,7 +373,7 @@ window.FILES = [
  {
   "id": "1ZjQTpPLZbVwktOLV96FQDik5bKrcXtnBzd09Tj9KE5o",
   "name": "豊橋YEG_KPI追跡台帳_2027年度",
-  "folder": "執行グループ",
+  "folder": "執行部",
   "modified": "2026-11-05",
   "doc": "yoshiki",
   "type": "gsheet",
@@ -382,7 +382,7 @@ window.FILES = [
  {
   "id": "1-DArvmZGa2opoSm6BeMQkELXT1w3_Z1z",
   "name": "３５ビジョン大枠.pptx",
-  "folder": "執行グループ",
+  "folder": "執行部",
   "modified": "2026-10-20",
   "doc": "vision35",
   "type": "slide",
@@ -391,7 +391,7 @@ window.FILES = [
  {
   "id": "1AGFckfdqMyKgS5gPCtRnY6YJ1nwcgu7e",
   "name": "ビジョン検証まとめ＠20260805.pdf",
-  "folder": "執行グループ/執行部メモ",
+  "folder": "執行部/執行部メモ",
   "modified": "2026-08-19",
   "doc": "",
   "type": "pdf",
@@ -463,7 +463,7 @@ window.FILES = [
  {
   "id": "1XA3lbHMKI2KI2fx8zcp54hDYfk9JrNZ4",
   "name": "01_令和9年度 収支予算（案）.xlsx",
-  "folder": "執行グループ",
+  "folder": "執行部",
   "modified": "2026-12-08",
   "doc": "yosan",
   "type": "sheet",
@@ -589,7 +589,7 @@ window.FILES = [
  {
   "id": "1zKZct7tpVs4JSeNa8w09iNUSMCZPqjTk",
   "name": "豊橋YEG_計画書の使い方.pptx(委員会向け説明スライド・15分)",
-  "folder": "執行グループ/計画書マニュアル",
+  "folder": "執行部/計画書マニュアル",
   "modified": "2026-12-13",
   "doc": "keikaku_iin",
   "type": "slide",
@@ -598,7 +598,7 @@ window.FILES = [
  {
   "id": "14_jvRtlWi91PQWhLTbVhvoGXvQk5qPi0",
   "name": "豊橋YEG_計画書マニュアル_委員会向け.pdf",
-  "folder": "執行グループ/計画書マニュアル",
+  "folder": "執行部/計画書マニュアル",
   "modified": "2026-12-12",
   "doc": "keikaku_iin",
   "type": "pdf",
@@ -607,7 +607,7 @@ window.FILES = [
  {
   "id": "142IPlHYCyeMzz-HdtrPlxiK38ubCUQ60",
   "name": "豊橋YEG_計画書マニュアル_執行部向け.pdf",
-  "folder": "執行グループ/計画書マニュアル",
+  "folder": "執行部/計画書マニュアル",
   "modified": "2026-12-12",
   "doc": "keikaku_exec",
   "type": "pdf",
@@ -724,7 +724,7 @@ window.FILES = [
  {
   "id": "1AYWX_gTWb_1nC8-FjHjvfuqxbDr4aMbOk_qwfq58nTw",
   "name": "豊橋YEG 会員ガイド 引き継ぎ書(削除済み)",
-  "folder": "執行グループ/特命理事引継ぎ",
+  "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-13",
   "doc": "",
   "type": "gdoc",
@@ -733,7 +733,7 @@ window.FILES = [
  {
   "id": "1ALv7ByPly728DAP0f5DrNTJefiMQDTIl",
   "name": "会員ガイド_ひな形一式.zip(削除済み)",
-  "folder": "執行グループ/特命理事引継ぎ",
+  "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-13",
   "doc": "",
   "type": "",
@@ -742,7 +742,7 @@ window.FILES = [
  {
   "id": "13VE2CrtLPXLkpeC5nEE4YDnlDeZzzKaHUITDVXFSQqw",
   "name": "豊橋YEG 会員ガイド 引き継ぎ書",
-  "folder": "執行グループ/特命理事引継ぎ",
+  "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-17",
   "doc": "",
   "type": "gdoc",
@@ -751,7 +751,7 @@ window.FILES = [
  {
   "id": "15yGQcOOwSrhSZPPh-Uo1KA6Etg9QGK8w",
   "name": "会員ガイド_ひな形一式.zip",
-  "folder": "執行グループ/特命理事引継ぎ",
+  "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-17",
   "doc": "",
   "type": "",
@@ -760,7 +760,7 @@ window.FILES = [
  {
   "id": "1FZil63W64yWzYnK-6RTLOSmIST9oIHi8",
   "name": "豊橋YEG入会申込書(2023.1 改訂）.xlsx",
-  "folder": "執行グループ/入会・退会",
+  "folder": "執行部/入会・退会",
   "modified": "2026-12-17",
   "doc": "",
   "type": "sheet",
@@ -957,7 +957,7 @@ window.FILES = [
  },
  {
   "id": "1FZB_D02BSe9hSYEeKsiBi7V6osoHQtMR",
-  "name": "削除.pdf",
+  "name": "削除.pdf(削除済み)",
   "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/フライング交流会",
   "modified": "2026-12-15",
   "doc": "",
@@ -966,7 +966,7 @@ window.FILES = [
  },
  {
   "id": "1nPEDcQeQ69q0pvO91mEQVI1uVfVuO6lS",
-  "name": "削除2.pdf",
+  "name": "削除2.pdf(削除済み)",
   "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料/フライング交流会",
   "modified": "2026-12-15",
   "doc": "",
@@ -5661,7 +5661,7 @@ window.REGULATIONS = [
   "group": "運営資料",
   "title": "Googleドライブの使い方(令和9年度)",
   "revised": "2026年12月14日作成(運営規定 令和9年度版・修正済に準拠)",
-  "notes": "運営規定の上程ルールと、令和9年度のGoogleドライブのフォルダ構成をもとにまとめた説明です。画面は操作の流れを示すイメージです。詳しいマニュアル(全9章)と1枚版は「Googledrive使用方法」フォルダにあります。\n2026年12月14日更新：利用マニュアル(Googleドキュメント版、2026年12月13日更新)に合わせ、フォルダの地図の「04_上程」に「使い方は執行グループの指示に従う」を追記。マニュアル冒頭の会員ガイドのURLは https://ssk-pc.github.io/yeg-guide/ です。",
+  "notes": "運営規定の上程ルールと、令和9年度のGoogleドライブのフォルダ構成をもとにまとめた説明です。画面は操作の流れを示すイメージです。詳しいマニュアル(全9章)と1枚版は「Googledrive使用方法」フォルダにあります。\n2026年12月20日更新：Googleドライブのフォルダ名「執行グループ」→「執行部」(D条のフォルダ一覧の表を修正)。\n2026年12月14日更新：利用マニュアル(Googleドキュメント版、2026年12月13日更新)に合わせ、フォルダの地図の「04_上程」に「使い方は執行グループの指示に従う」を追記。マニュアル冒頭の会員ガイドのURLは https://ssk-pc.github.io/yeg-guide/ です。",
   "articles": [
    {
     "no": "D-1",
@@ -5716,7 +5716,7 @@ window.REGULATIONS = [
        "運営幹事"
       ],
       [
-       "執行グループ",
+       "執行部",
        "会長所信、規約・内規、組織図・基本方針、計画書マニュアル",
        "執行グループ"
       ],
@@ -7381,7 +7381,7 @@ window.FAQS = [
   "cat": "member",
   "s": "「入会・組織」または「資料一覧 → 運営資料」の「組織図・役割・基本方針(案)」。基本方針は原本がまだ空欄です。",
   "k": "組織図 基本方針 役割 委員長 副会長 理事 担当 組織 体制 名簿",
-  "a": "<b>組織図・役割</b>は「令和9年度 組織図・役割・基本方針(案)」にあります。会長・副会長の担当委員会、委員長、理事・監事・相談役・顧問の役割、外部団体への出向を確認できます(副委員長・運営幹事・出向者の名簿は原本で確認)。<br><b>基本方針</b>は、原本の欄がまだ空欄です。1月の役員会で上程予定で、記入されると自動で反映されます。<br>原本はGoogleドライブの「執行グループ/02_組織図・基本方針」フォルダと、会議次第からリンクされている12月8日更新版です。",
+  "a": "<b>組織図・役割</b>は「令和9年度 組織図・役割・基本方針(案)」にあります。会長・副会長の担当委員会、委員長、理事・監事・相談役・顧問の役割、外部団体への出向を確認できます(副委員長・運営幹事・出向者の名簿は原本で確認)。<br><b>基本方針</b>は、原本の欄がまだ空欄です。1月の役員会で上程予定で、記入されると自動で反映されます。<br>原本はGoogleドライブの「執行部/02_組織図・基本方針」フォルダと、会議次第からリンクされている12月8日更新版です。",
   "refs": [
    [
     "soshiki",
