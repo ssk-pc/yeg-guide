@@ -239,9 +239,12 @@ function minuteCard(x,opts){
       <div class="mcard-tags">${fresh?'<span class="badge-new">NEW</span>':""}<span class="tag">${esc(x.kind)}</span>${x.updated&&x.updated!==x.date?`<span class="mcard-upd">${esc(x.updated.replace(/-/g,"/"))} 原本更新</span>`:""}</div>
       <h3>${esc(x.r.title.replace(/^令和\d+年度\s*/,"").replace(/\(\d{4}年\d+月\d+日\)$/,""))}</h3>
       ${hl.length?`<ul class="mcard-points">${hl.map(([k,v])=>`<li><b>${esc(clip(k,18))}</b>${esc(clip(v,70))}</li>`).join("")}</ul>`:""}
-      <button class="btn-line" data-reg="${esc(x.r.id)}">議事録を読む${ICONS.arrow}</button>
+      <button class="btn-line" data-reg="${esc(x.r.id)}">議事録を読む${ICONS.arrow}</button>${SOKUHO[x.r.id]?`<a class="btn-line sokuho-link" href="${esc(SOKUHO[x.r.id])}" target="_blank" rel="noopener">速報画像を見る${ICONS.arrow}</a>`:""}
     </div></article>`;
 }
+// 速報画像(新聞風のまとめ画像)。議事録の資料id → 画像ファイル
+const SOKUHO = {"gijiroku_20261208_seifuku":"img/sokuho/20261208.png"};
+const sokuhoBlock = rid => SOKUHO[rid] ? `<figure class="sokuho"><a href="${esc(SOKUHO[rid])}" target="_blank" rel="noopener"><img src="${esc(SOKUHO[rid])}" alt="豊橋YEG速報(この会議の決まったこと・協議中のことのまとめ画像)" loading="lazy"></a><figcaption>豊橋YEG速報 ― 画像をタップすると大きく表示されます(長押しで保存・LINEで共有できます)</figcaption></figure>` : "";
 let minKind="";
 function renderMinutes(){
   document.title="議事録 - 豊橋YEG 会員ガイド";
@@ -520,6 +523,7 @@ function renderDoc(rid,ano){
   const Q=lastQ?queryTerms(lastQ):null, hl=t=>Q?highlight(t,Q):esc(t);
   $main.innerHTML=`<div class="doc"><button class="back" id="back">${isMin?"議事録の一覧に戻る":"一覧に戻る"}</button>
     <h1 class="doc-title">${esc(r.title)}</h1><div class="rev">${esc(r.group)}　${esc(r.revised)}</div>
+    ${isMin?sokuhoBlock(r.id):""}
     ${r.notes?`<div class="note">${esc(r.notes)}</div>`:""}
     ${FILES.filter(f=>f.doc===r.id&&previewUrl(f.url,f.type)).map(f=>`<button class="ref" style="display:inline-block;margin:0 6px 6px 0" ${viewAttr(f.url,f.type,f.name)}>原本を見る：${esc(f.name)}</button>`).join("")}
     <p><button class="chip" id="openall">${isMin?"すべて閉じる":"すべて開く"}</button></p>
