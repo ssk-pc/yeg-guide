@@ -536,7 +536,7 @@ window.FILES = [
   "id": "123iuVcxGUAfsoVHxatJdIGzbpQ0XOCA_",
   "name": "令和9年度ドラフトリスト2026.12.01現在.xlsx",
   "folder": "会議次第などからのリンク",
-  "modified": "2026-12-16",
+  "modified": "2026-12-21",
   "doc": "",
   "type": "sheet",
   "url": "https://drive.google.com/file/d/123iuVcxGUAfsoVHxatJdIGzbpQ0XOCA_/view"
@@ -788,7 +788,7 @@ window.FILES = [
   "id": "14Ipw7cZoMDYUP_9r3ju9zc_hm0NWn-ch",
   "name": "第１回役員会予定者会議　次第.docx(12月22日開催)",
   "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料",
-  "modified": "2026-12-15",
+  "modified": "2026-12-21",
   "doc": "",
   "type": "doc",
   "url": "https://drive.google.com/file/d/14Ipw7cZoMDYUP_9r3ju9zc_hm0NWn-ch/view?usp=drivesdk"
@@ -801,6 +801,15 @@ window.FILES = [
   "doc": "yegway",
   "type": "pdf",
   "url": "https://drive.google.com/file/d/1L9Cf1CewODJBhWxbbKqlxUEyhXdJkcIy/view?usp=drivesdk"
+ },
+ {
+  "id": "1CTorJxq7zEOE6tLwrDIHeNXuv-Llu-AD",
+  "name": "ドラフト会議について.docx",
+  "folder": "02_役員会/01_会議資料/第１回役員会会議/第１回役員会予定者会議　資料/議事資料",
+  "modified": "2026-12-12",
+  "doc": "",
+  "type": "doc",
+  "url": "https://drive.google.com/file/d/1CTorJxq7zEOE6tLwrDIHeNXuv-Llu-AD/view?usp=drivesdk"
  },
  {
   "id": "1ajCLo_80NOJxMMVJlc77pzLVSmULH1zG",
