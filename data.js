@@ -1,6 +1,6 @@
 // 豊橋商工会議所青年部 規則・内規・運営資料 データ
 // このファイルだけを書き換えれば検索ツールの内容が更新されます。
-window.DATA_UPDATED = "2026-12-21";
+window.DATA_UPDATED = "2026-12-22";
 window.SOURCES = [
  {
   "docId": "shoshin",
@@ -60,7 +60,7 @@ window.SOURCES = [
   "docId": "yoshiki",
   "driveId": "139tMgONFZMQ51HAdmPcWNp9Pm29iVTMqxN5ZaRcbBzo",
   "name": "（仮）事業計画書_令和9年度版",
-  "modified": "2026-12-13T15:15:23.853Z"
+  "modified": "2026-12-21T16:29:30.120Z"
  },
  {
   "docId": "yoshiki",
@@ -138,7 +138,7 @@ window.SOURCES = [
   "docId": "schedule",
   "driveId": "1up9_bMCuCD1Pv9fd2MTB_incskOhI8m6",
   "name": "令和9年度＿年間スケジュール.xlsx",
-  "modified": "2026-12-08T10:34:57.520Z"
+  "modified": "2026-12-21T13:58:59.923Z"
  },
  {
   "docId": "shishin",
@@ -174,7 +174,7 @@ window.SOURCES = [
   "docId": "drive",
   "driveId": "15Ob-hnZvTINZNI9AMZsRZwtTx5ZXpR9xVFCWj9yJfvM",
   "name": "豊橋YEG Googleドライブ利用マニュアル（令和9年度版）",
-  "modified": "2026-12-13T16:06:42.612Z"
+  "modified": "2026-12-13T16:06:42.701Z"
  },
  {
   "docId": "yegway",
@@ -194,7 +194,7 @@ window.FILES = [
   "id": "1up9_bMCuCD1Pv9fd2MTB_incskOhI8m6",
   "name": "令和9年度＿年間スケジュール.xlsx",
   "folder": "(トップ)",
-  "modified": "2026-12-08",
+  "modified": "2026-12-21",
   "doc": "",
   "type": "sheet",
   "url": "https://drive.google.com/file/d/1up9_bMCuCD1Pv9fd2MTB_incskOhI8m6/view"
@@ -239,7 +239,7 @@ window.FILES = [
   "id": "139tMgONFZMQ51HAdmPcWNp9Pm29iVTMqxN5ZaRcbBzo",
   "name": "（仮）事業計画書_令和9年度版(改善版v1)",
   "folder": "01_委員会別資料/01_◯◯◯◯◯委員会委員会資料",
-  "modified": "2026-12-13",
+  "modified": "2026-12-21",
   "doc": "keikaku_iin",
   "type": "gsheet",
   "url": "https://docs.google.com/spreadsheets/d/139tMgONFZMQ51HAdmPcWNp9Pm29iVTMqxN5ZaRcbBzo/edit"
@@ -248,7 +248,7 @@ window.FILES = [
   "id": "1IkGsA2-1a-fBiGvvb8Yb2ki21pPJWZv1u-kKOcvk0Sk",
   "name": "（仮）サンプル事業計画書_令和9年度版",
   "folder": "01_委員会別資料/01_◯◯◯◯◯委員会委員会資料",
-  "modified": "2026-12-12",
+  "modified": "2026-12-21",
   "doc": "yoshiki",
   "type": "gsheet",
   "url": "https://docs.google.com/spreadsheets/d/1IkGsA2-1a-fBiGvvb8Yb2ki21pPJWZv1u-kKOcvk0Sk/edit"
@@ -2337,7 +2337,7 @@ window.GUIDE = {
     {
      "t": "4日前17時までに提出",
      "w": "担当副会長 → 01_執行部上程フォルダ",
-     "tip": "正副LINEに「第00回 役員会(正副会長会議)／○○委員会／URL」。",
+     "tip": "正副LINEに「第00回 役員会(正副会長会議)／○○委員会／URL」。役員会への上程は執行部上程LINEグループへ。",
      "ref": [
       "keikaku_iin",
       "11"
@@ -5044,7 +5044,7 @@ window.REGULATIONS = [
   "group": "運営資料",
   "title": "事業計画書 委員会向け 作成・修正マニュアル",
   "revised": "版1.0 2026年12月13日(対象様式：2026年12月13日確認版)",
-  "notes": "対象：委員長・副委員長・運営幹事・担当メンバー。セル番号は行を追加する前の様式が基準です。行を追加した場合は見出しと照合してください。パソコンでの操作が中心です。\n2026年12月13日更新：執行グループ/計画書マニュアルに、本マニュアルのPDF版と委員会向け説明スライド「豊橋YEG_計画書の使い方.pptx」(15分・全15枚)が追加されました。スライドの内容(基本情報→計画書→上程管理→指摘事項管理の順、予算N列・決算R列・繰越金82行・申し送りE102など)は本マニュアルと同じです。\n2026年12月14日確認：事業計画書(2026年12月13日 15:15更新)のシート構成・セル番地・上程ルールに変更はありません。ホームD12「計画書の調べ物」から会員ガイド(https://ssk-pc.github.io/yeg-guide/)を開けます。",
+  "notes": "対象：委員長・副委員長・運営幹事・担当メンバー。セル番号は行を追加する前の様式が基準です。行を追加した場合は見出しと照合してください。パソコンでの操作が中心です。\n2026年12月13日更新：執行グループ/計画書マニュアルに、本マニュアルのPDF版と委員会向け説明スライド「豊橋YEG_計画書の使い方.pptx」(15分・全15枚)が追加されました。スライドの内容(基本情報→計画書→上程管理→指摘事項管理の順、予算N列・決算R列・繰越金82行・申し送りE102など)は本マニュアルと同じです。\n2026年12月14日確認：事業計画書(2026年12月13日 15:15更新)のシート構成・セル番地・上程ルールに変更はありません。ホームD12「計画書の調べ物」から会員ガイド(https://ssk-pc.github.io/yeg-guide/)を開けます。\n2026年12月22日確認：事業計画書(2026年12月21日更新)のシート構成・セル番地に変更はありません。上程ルール STEP 3 に「役員会への上程は担当副会長から執行部上程LINEグループへ提出」と書かれているため、第11条に追記しました(PDF版マニュアルには未反映)。",
   "articles": [
    {
     "no": "0",
@@ -5272,7 +5272,7 @@ window.REGULATIONS = [
       ]
      ]
     },
-    "text": "実際の締切は上程管理と会議日程シートで確認。資料を同じ事業フォルダにそろえ、担当副会長へ正本・フォルダのURLと今回の確認事項を渡す。\n会議日だけを変えても、会議日程の元表の提出・配信期限が自動で直るとは限らない。日程変更時は期限一式を確認。"
+    "text": "実際の締切は上程管理と会議日程シートで確認。資料を同じ事業フォルダにそろえ、担当副会長へ正本・フォルダのURLと今回の確認事項を渡す。\n会議日だけを変えても、会議日程の元表の提出・配信期限が自動で直るとは限らない。日程変更時は期限一式を確認。\n役員会への上程：上程ルール(STEP 3)では、正副会長会議での指摘・提案・質問に委員会で対応したあと担当副会長の確認を受け、役員会の4日前17時までに担当副会長から「執行部上程LINEグループ」へ提出する。修正点は赤字で示し、重要な変更はホームの変更記録に残す。"
    },
    {
     "no": "12",
