@@ -46,7 +46,6 @@ const CATS = [
   {id:"shukko", name:"出向・大会", desc:"出向の条件と補助・大会の登録費"},
   {id:"keicho", name:"慶弔", desc:"結婚・お見舞い・訃報・葬儀対応"},
   {id:"sns", name:"SNS・個人情報", desc:"公式SNSの投稿・名簿の扱い"},
-  {id:"vision", name:"ビジョン・KPI", desc:"会長所信・中長期目標・2027年度KPI"},
   {id:"docs", name:"資料一覧", desc:"規則・内規・運営資料の要約と原文"},
   {id:"files", name:"ファイル", desc:"Googleドライブの全ファイルと更新状況"}
 ];
