@@ -132,3 +132,14 @@ button.frow{width:100%;text-align:left;background:none;border:0;cursor:pointer}
 .sokuho img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .sokuho figcaption{font-size:13px;color:#7c8a9b;margin-top:6px;line-height:1.5}
 .sokuho-link{margin-left:8px;text-decoration:none}
+
+/* 組織図の入口・版のまとめ */
+.org-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 30px}
+.org-file+.org-file{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.org-main{display:flex;align-items:center;justify-content:space-between;gap:18px}.org-main p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.org-tag{display:inline-block;background:var(--ok-weak);color:var(--ok);font-size:13px;font-weight:700;border-radius:6px;padding:1px 9px;margin-right:9px}
+.org-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}.org-actions .primary-button{border:0;cursor:pointer}
+.oldver{margin-top:10px;font-size:14px}.oldver summary{cursor:pointer;color:var(--muted);padding:6px 0;min-height:32px}
+.oldver-item{display:block;width:100%;text-align:left;padding:9px 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--text);overflow-wrap:anywhere}.oldver-item span{margin-right:10px;color:var(--muted);font-variant-numeric:tabular-nums}.oldver-item small{display:block;font-size:12px;color:var(--muted)}button.oldver-item:hover{background:#f8fafd}
+.oldver-wrap{padding:0 20px 10px;background:#fff}.oldver-wrap .oldver{margin-top:0}.src-ver .oldver{margin:0 0 10px}
+@media(max-width:780px){.org-panel{padding:17px}.org-main{display:block}.org-actions{margin-top:13px}.org-actions button{flex:1 1 100%;justify-content:center}}

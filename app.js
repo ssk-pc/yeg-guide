@@ -166,7 +166,27 @@ const daysAgo = d => d ? Math.floor((today - pd(d))/86400000) : 9999;
 const fileIdOf = u => (String(u||"").match(/\/d\/([\w-]{20,})/)||[])[1]||"";
 function previewUrl(u,type){ const id=fileIdOf(u); if(!id) return ""; if(type==="gdoc"||/docs\.google\.com\/document/.test(u)) return `https://docs.google.com/document/d/${id}/preview`; if(type==="gsheet"||/docs\.google\.com\/spreadsheets/.test(u)) return `https://docs.google.com/spreadsheets/d/${id}/preview`; if(/docs\.google\.com\/presentation/.test(u)) return `https://docs.google.com/presentation/d/${id}/preview`; return `https://drive.google.com/file/d/${id}/preview`; }
 const viewAttr = (u,type,name) => { const pv=previewUrl(u,type); return pv?`data-viewu="${esc(pv)}" data-viewn="${esc(name)}"`:""; };
-const fileRow = f => `<div class="row">${previewUrl(f.url,f.type)?`<button class="frow" ${viewAttr(f.url,f.type,f.name)}>`:`<div class="frow">`}<div class="n">${daysAgo(f.modified)<=7?'<span class="nextlabel">新 </span>':""}${esc(f.name)}</div><div class="meta">${esc(TYPEL[f.type]||"")}${f.modified?"・"+esc(f.modified.replace(/-/g,"/"))+" 更新":""}</div>${previewUrl(f.url,f.type)?"</button>":"</div>"}${f.doc&&regById[f.doc]?`<button class="ref" style="margin:0 14px 10px" data-reg="${esc(f.doc)}">要約を見る</button>`:""}</div>`;
+const fileRow = f => `<div class="row">${previewUrl(f.url,f.type)?`<button class="frow" ${viewAttr(f.url,f.type,f.name)}>`:`<div class="frow">`}<div class="n">${daysAgo(f.modified)<=7?'<span class="nextlabel">新 </span>':""}${esc(f.name)}</div><div class="meta">${esc(TYPEL[f.type]||"")}${f.modified?"・"+esc(f.modified.replace(/-/g,"/"))+" 更新":""}</div>${previewUrl(f.url,f.type)?"</button>":"</div>"}${f.doc&&regById[f.doc]?`<button class="ref" style="margin:0 14px 10px" data-reg="${esc(f.doc)}">要約を見る</button>`:""}${newestOf(f)!==f&&previewUrl(newestOf(f).url,newestOf(f).type)?`<button class="ref newer" style="margin:0 14px 10px" ${viewAttr(newestOf(f).url,newestOf(f).type,newestOf(f).name)}>最新版を見る（${esc(ymd(newestOf(f).modified))}）</button>`:""}</div>`;
+const verRow = g => fileRow(g.top)+(g.olds.length?`<div class="oldver-wrap">${oldVers(g.olds)}</div>`:"");
+// 似た名前のファイルは同じ資料の別の版とみなし、更新日が新しいものを先に出す（旧版・修正前・削除済みは後ろ）
+const verKey = f => String(f.name||"").normalize("NFKC").toLowerCase().replace(/\.(xlsx?|docx?|pptx?|pdf|png|jpe?g|mp4|mov|zip)_?(?=$|[\s(])/g,"").replace(/\([^()]*(版|案|済|修正前|コピー|リンク|\d)[^()]*\)/g,"").replace(/のコピー|_?修正(済み?|版|前)|最新版?|旧版/g,"").replace(/20\d{2}[-\/.年]?\d{1,2}[-\/.月]?\d{1,2}日?/g,"").replace(/^\d{1,2}[_\-. ]/,"").replace(/[\s_\-・.]+/g,"")+"|"+(f.type||"");
+const isOldVer = f => /旧版|修正前|削除済み|原本と内容が異なる/.test(f.name||"");
+const cmpVer = (a,b) => (isOldVer(a)-isOldVer(b)) || String(b.modified||"").localeCompare(String(a.modified||""));
+const VERS = new Map(); FILES.forEach(f=>{ const k=verKey(f); VERS.has(k)?VERS.get(k).push(f):VERS.set(k,[f]); }); VERS.forEach(l=>l.sort(cmpVer));
+const versOf = f => VERS.get(verKey(f))||[f];
+const newestOf = f => versOf(f)[0];
+// 一覧を版ごとにまとめる：[{top:一番新しい版, olds:それ以外}]
+function groupVers(list){ const m=new Map(); list.forEach(f=>{ const k=verKey(f); if(!m.has(k)){ const l=versOf(f); m.set(k,{top:l[0],olds:l.slice(1)}); } }); return [...m.values()]; }
+const ymd = d => String(d||"").replace(/-/g,"/");
+const oldVers = olds => olds.length?`<details class="oldver"><summary>以前の版（${olds.length}件）</summary>${olds.map(f=>previewUrl(f.url,f.type)?`<button class="oldver-item" ${viewAttr(f.url,f.type,f.name)}><span>${esc(ymd(f.modified))}</span>${esc(f.name)}<small>${esc(f.folder)}</small></button>`:`<div class="oldver-item"><span>${esc(ymd(f.modified))}</span>${esc(f.name)}<small>${esc(f.folder)}</small></div>`).join("")}</details>`:"";
+// 組織図・基本方針：専用フォルダと同じ名前の資料から、一番新しい版を最初に出す
+const ORG_FOLDER="02_組織図・基本方針";
+function orgPanel(home){
+  const g=groupVers(FILES.filter(f=>String(f.folder||"").split("/").pop()===ORG_FOLDER||f.doc==="soshiki")).filter(x=>previewUrl(x.top.url,x.top.type)&&!/削除済み/.test(x.top.name));
+  if(!g.length) return "";
+  return `<section class="org-panel"><div class="section-head"><h2>${ICONS.member}組織図・基本方針</h2>${home?'<button class="text-button" data-cat="member">入会・組織を見る</button>':""}</div>
+  ${g.map(({top,olds})=>`<div class="org-file"><div class="org-main"><div><span class="org-tag">最新版</span><b>${esc(ymd(top.modified))} 更新</b><p>${esc(top.name)}</p></div><div class="org-actions"><button class="primary-button" ${viewAttr(top.url,top.type,top.name)}>組織図を開く</button>${top.doc&&regById[top.doc]?`<button class="btn-line" data-reg="${esc(top.doc)}">役職・氏名の一覧</button>`:""}</div></div>${oldVers(olds)}</div>`).join("")}</section>`;
+}
 const nextItems = (list,k) => list.filter(it=>it.date.split("-").length===3 && !isPast(it.date)).slice(0,k);
 
 // ---------- 画面 ----------
@@ -195,6 +215,7 @@ function renderHome(){
   setTabs("");document.title="豊橋YEG 会員ガイド";
   const nx=nextItems(SCHITEMS,3),topics=CATS.filter(c=>!["schedule","docs","files"].includes(c.id));
   $main.innerHTML=`<div class="home-top"><section class="agenda"><div class="section-head"><h2>${ICONS.schedule}直近の予定</h2><button class="text-button" data-cat="schedule">年間スケジュールを見る</button></div><div class="list agenda-list">${nx.map((it,i)=>schRow(it,{next:i===0})).join("")||'<div class="empty">予定の一覧をご確認ください。</div>'}</div></section>${deadlinePanel()}</div>
+  ${orgPanel(true)}
   ${nyukaiBanner()}
   ${MINUTES.length?`<section class="home-minutes"><div class="section-head"><h2>${ICONS.gijiroku}最新の議事録</h2><button class="text-button" data-cat="gijiroku">議事録の一覧を見る</button></div>${minuteCard(MINUTES[0],{max:3})}</section>`:""}
   <section class="topics"><div class="section-head"><h2>分類から探す</h2><span class="section-caption">目的に合った項目を選んでください</span></div><div class="category-grid">${topics.map(c=>`<button class="category-card ${c.id}" data-cat="${c.id}"><div class="category-card-head"><span class="category-icon">${ICONS[c.id]}</span><span class="category-count">${c.id==="nyukai"?navBubble():c.id==="gian"?GIAN.events.length+"事業":c.id==="keikaku"?"手順・Q&A":c.id==="drive"?"画面つき":c.id==="gijiroku"&&MINUTES.some(x=>isNew(x.updated))?'<span class="badge-new">NEW</span>':metaCount(c)+"件"}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></button>`).join("")}</div></section>
@@ -212,7 +233,7 @@ function renderCat(id){
   if(id==="nyukai") return renderNyukai();
   const c=CATS.find(x=>x.id===id); document.title=c.name+" - 豊橋YEG 会員ガイド";
   const fs=FAQS.filter(f=>f.cat===id), docs=REGS.filter(r=>r.cat===id);
-  $main.innerHTML = `<h1 class="lead">${esc(c.name)}</h1><p class="sub">質問を開いて、説明と根拠を確認。</p>
+  $main.innerHTML = `<h1 class="lead">${esc(c.name)}</h1><p class="sub">質問を開いて、説明と根拠を確認。</p>${id==="member"?orgPanel(false):""}
     <div class="list">${fs.map(f=>faqRow(f)).join("")}</div>
     ${docs.length?`<h2>関連する資料</h2><div class="chips">${docs.map(r=>`<button class="chip" data-reg="${esc(r.id)}">${esc(r.title)}</button>`).join("")}</div>`:""}`;
 }
@@ -448,8 +469,8 @@ function renderFiles(){
   const folders=[...new Set(list.map(f=>f.folder))];
   $main.innerHTML=`<h1 class="lead">ファイル</h1><p class="sub">共有フォルダ内のファイルと、会議次第から参照されている資料です。タップするとこのサイトの中で閲覧専用で開きます。</p>
     <p><input id="fq" type="search" placeholder="ファイル名で絞り込み" value="${esc(fileQ)}" style="width:100%;font-size:16px;padding:12px 14px;border:1px solid #cdd9e8;border-radius:10px;background:var(--surface);color:var(--text)"></p>
-    ${!q&&recent.length?`<h2>最近2週間の更新</h2><div class="list">${recent.map(fileRow).join("")}</div>`:""}
-    ${folders.map(fd=>`<h2>${esc(fd)}</h2><div class="list">${list.filter(f=>f.folder===fd).map(fileRow).join("")}</div>`).join("")}
+    ${!q&&recent.length?`<h2>最近2週間の更新</h2><div class="list">${groupVers(recent).map(verRow).join("")}</div>`:""}
+    ${folders.map(fd=>`<h2>${esc(fd)}</h2><div class="list">${list.filter(f=>f.folder===fd).sort((a,b)=>verKey(a)===verKey(b)?cmpVer(a,b):0).map(fileRow).join("")}</div>`).join("")}
     <p class="sub" style="margin-top:14px">ファイルは閲覧専用で表示します（ダウンロード・印刷・編集はできません）。　データ更新日：${esc(window.DATA_UPDATED||"")}</p>`;
   const fq=document.getElementById("fq"); fq.oninput=()=>{ fileQ=fq.value; const pos=fq.selectionStart; renderFiles(); const n=document.getElementById("fq"); n.focus(); n.setSelectionRange(pos,pos); };
 }
@@ -490,8 +511,9 @@ function renderResults(raw){
       return `<div class="row hit"><button data-reg="${esc(reg.id)}" data-art="${esc(art.no)}"><div class="meta">${esc(reg.title)}</div><div><b>${esc(art.no)}</b> ${esc(art.title||"")}</div><div class="snip">${highlight(snippet(body,R.Q),R.Q)}</div></button></div>`; }).join("")}</div>`;
   }
   h+=gianResults(raw);
-  if(R.files.length) h+=`<h2>関連ファイル</h2><div class="list">${R.files.map(x=>fileRow(x.d.f)).join("")}</div>`;
+  if(R.files.length) h+=`<h2>関連ファイル</h2><div class="list">${groupVers(R.files.map(x=>x.d.f)).map(verRow).join("")}</div>`;
   if(/入会|申込|申し込/.test(raw)) h=nyukaiBanner()+h;
+  if(/組織図|組織|基本方針|体制/.test(raw)) h=orgPanel(false)+h;
   if(!h) h=`<p class="empty">見つかりませんでした。別の言葉で探すか、メニューの分類から選んでください。定めのない事項は事務局へご確認ください。</p>`;
   $main.innerHTML=`<div class="results-head"><p class="eyebrow">ガイド内を検索</p><h1 class="lead">「${esc(raw)}」の検索結果</h1><p class="sub">答えの要点と、根拠となる資料を確認できます。</p></div>`+h;
 }
@@ -525,7 +547,7 @@ function renderDoc(rid,ano){
     <h1 class="doc-title">${esc(r.title)}</h1><div class="rev">${esc(r.group)}　${esc(r.revised)}</div>
     ${isMin?sokuhoBlock(r.id):""}
     ${r.notes?`<div class="note">${esc(r.notes)}</div>`:""}
-    ${FILES.filter(f=>f.doc===r.id&&previewUrl(f.url,f.type)).map(f=>`<button class="ref" style="display:inline-block;margin:0 6px 6px 0" ${viewAttr(f.url,f.type,f.name)}>原本を見る：${esc(f.name)}</button>`).join("")}
+    ${r.id==="soshiki"?orgPanel(false):groupVers(FILES.filter(f=>f.doc===r.id&&previewUrl(f.url,f.type))).sort((a,b)=>isOldVer(a.top)-isOldVer(b.top)).map(({top,olds})=>`<div class="src-ver"><button class="ref" style="display:inline-block;margin:0 6px 6px 0" ${viewAttr(top.url,top.type,top.name)}>原本を見る：${esc(top.name)}${olds.length?`（最新・${esc(ymd(top.modified))}）`:""}</button>${oldVers(olds)}</div>`).join("")}
     <p><button class="chip" id="openall">${isMin?"すべて閉じる":"すべて開く"}</button></p>
     <div class="list">${r.articles.map(a=>`<div class="row art${a.no===ano||isMin?" open":""}" id="a-${esc(a.no)}"><button data-toggle aria-expanded="false"><div class="q">${esc(a.no)}　${esc(a.title||"")}</div></button>
       <div class="more">${a.table?`<div class="tbl"><table><thead><tr>${a.table.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${a.table.rows.map(row=>`<tr>${row.map(c=>`<td>${hl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
