@@ -1,7 +1,7 @@
 // 豊橋商工会議所青年部 規則・内規・運営資料 データ
 // このファイルだけを書き換えれば検索ツールの内容が更新されます。
 // 非公開（2026-12-23 鈴木さん指示）：分類「ビジョン・KPI」の資料（会長所信・スローガン・中長期ビジョン・行動指針・KPI・YEG WAY など）は、要約・Q&A・ファイル名・リンクのどれも載せない。
-window.DATA_UPDATED = "2026-12-23";
+window.DATA_UPDATED = "2026-12-24";
 window.SOURCES = [
  {
   "docId": "yosan",
@@ -850,7 +850,7 @@ window.FILES = [
  },
  {
   "id": "1GdJ9pWKMTL2E6gEqxvKsUXu4hFgAndvsumLrvYPbNG0",
-  "name": "豊橋YEG 会員ガイド 引き継ぎ書",
+  "name": "豊橋YEG 会員ガイド 引き継ぎ書(削除済み)",
   "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-23",
   "doc": "",
@@ -858,13 +858,31 @@ window.FILES = [
   "url": "https://docs.google.com/document/d/1GdJ9pWKMTL2E6gEqxvKsUXu4hFgAndvsumLrvYPbNG0/edit"
  },
  {
+  "id": "19gCYZAgPvlDfJwAZGkggMDQHGv5GY_b3aflRR_PM5pM",
+  "name": "豊橋YEG 会員ガイド 引き継ぎ書",
+  "folder": "執行部/特命理事引継ぎ",
+  "modified": "2026-12-24",
+  "doc": "",
+  "type": "gdoc",
+  "url": "https://docs.google.com/document/d/19gCYZAgPvlDfJwAZGkggMDQHGv5GY_b3aflRR_PM5pM/edit"
+ },
+ {
   "id": "1OxPWY-nqjaAxN1VU84XQasG1dPU-oegG",
-  "name": "会員ガイド_ひな形一式.zip",
+  "name": "会員ガイド_ひな形一式.zip(削除済み)",
   "folder": "執行部/特命理事引継ぎ",
   "modified": "2026-12-23",
   "doc": "",
   "type": "",
   "url": "https://drive.google.com/file/d/1OxPWY-nqjaAxN1VU84XQasG1dPU-oegG/view"
+ },
+ {
+  "id": "1wlveJPGwgOj76k-9dXqBhjmKo26yScOK",
+  "name": "会員ガイド_ひな形一式.zip",
+  "folder": "執行部/特命理事引継ぎ",
+  "modified": "2026-12-24",
+  "doc": "",
+  "type": "",
+  "url": "https://drive.google.com/file/d/1wlveJPGwgOj76k-9dXqBhjmKo26yScOK/view"
  },
  {
   "id": "1uACCO9UXEeA_z2mwzghBsC8NKahANXwO",
