@@ -1,7 +1,7 @@
 // 豊橋商工会議所青年部 規則・内規・運営資料 データ
 // このファイルだけを書き換えれば検索ツールの内容が更新されます。
 // 非公開（2026-12-23 鈴木さん指示）：分類「ビジョン・KPI」の資料（会長所信・スローガン・中長期ビジョン・行動指針・KPI・YEG WAY など）は、要約・Q&A・ファイル名・リンクのどれも載せない。
-window.DATA_UPDATED = "2026-12-24";
+window.DATA_UPDATED = "2026-12-26";
 window.SOURCES = [
  {
   "docId": "yosan",
@@ -428,7 +428,7 @@ window.FILES = [
  {
   "id": "1V7P2hwX243mzGf4zRq9fwSBiG6ovVR5U",
   "name": "第1回正副会長予定者会議　議事録.docx",
-  "folder": "07_事務局連絡ボックス",
+  "folder": "07_事務局連絡ボックス/議事録",
   "modified": "2026-12-12",
   "doc": "gijiroku_20261208_seifuku",
   "type": "doc",
